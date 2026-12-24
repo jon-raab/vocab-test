@@ -195,7 +195,8 @@ button.chip{min-height:36px;border:2px solid var(--blue);background:var(--card);
 .ticks li{padding:3px 0;color:var(--bad);font-weight:600}
 .ticks li.ok{color:var(--ok)}.ticks li small{color:var(--soft);font-weight:400}
 .tmsg{margin:4px 0 10px;font-weight:700}
-.example{background:#fff3e4;border-radius:14px;padding:10px 14px}
+.example{background:#fff3e4;border-radius:14px;padding:10px 14px;margin:10px 0 0}
+.gap{font-weight:800;letter-spacing:.08em;color:var(--rose)}
 .ans p{margin:0;background:#fdfcff;border:2px solid var(--line);border-radius:14px;padding:12px 16px;line-height:1.6}
 .ans.model p{background:#f5f0ff}
 mark{background:#e5dbfb;color:inherit;border-radius:4px;padding:0 2px}
@@ -316,7 +317,8 @@ mark{background:#e5dbfb;color:inherit;border-radius:4px;padding:0 2px}
     <textarea id="cText" rows="3" placeholder="Tap the mic and say this step, or type it here…" aria-label="Your sentence for this step"></textarea>
     <div class="crow"><button type="button" class="mic small" id="cMic" aria-label="Answer by voice"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg></button><div class="meter" role="meter" aria-label="Microphone volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div>
     <div class="ticks" id="cTicks" aria-live="polite"></div>
-    <div class="row"><button type="button" class="go" id="cCheck" style="margin:0">Check this step</button><button type="button" class="ghost" id="cExample" style="margin:0">Stuck? Show an example</button></div>
+    <div class="row"><button type="button" class="go" id="cCheck" style="margin:0">Check this step</button></div>
+    <div class="row" style="margin-top:8px"><button type="button" class="ghost" id="cHint" style="margin:0">Stuck? Get a hint</button><button type="button" class="ghost" id="cExample" style="margin:0">Fill-the-gaps help</button></div>
     <p class="example hidden" id="cEx"></p>
     <p class="note micnote" aria-live="polite"></p>
   </div>
@@ -1149,7 +1151,7 @@ function openList(){killMic();drawList();show('vList')}
 
 function startChain(id){
   killMic();const q=QS.find(x=>x.id===id);
-  CH={q,steps:STEPS[q.type],i:0,texts:[],best:[],used:[],coins:0,checked:false,finished:false};
+  CH={q,steps:STEPS[q.type],i:0,texts:[],best:[],used:[],coins:0,checked:false,finished:false,hintShown:false,hintN:0};
   $('cMarks').innerHTML=`<b class="marks m${q.marks}">${q.marks} marks</b> ${QTYPE[q.type]}`;
   $('cBiz').textContent=q.biz;
   $('cCase').innerHTML=q.case.split('\n').map(esc).join('<br>');
@@ -1165,7 +1167,7 @@ function drawStep(){
   $('cStepH').textContent=st.h;
   $('cStarters').innerHTML='<span class="lbl">Start with:</span> '+st.s.map(s=>`<button type="button" class="chip starter">${esc(s)}</button>`).join('');
   $('cText').value='';CHV.base='';CHV.prefix=srFull;
-  $('cTicks').innerHTML='';$('cEx').classList.add('hidden');$('cExample').disabled=false;
+  $('cTicks').innerHTML='';$('cEx').classList.add('hidden');$('cEx').innerHTML='';CH.hintN=Math.floor(Math.random()*9);drawHelp();
   CH.checked=false;drawBtn();drawBuilt();
   $('cScore').textContent=CH.coins+' coins';
 }
@@ -1212,15 +1214,55 @@ $('cCheck').onclick=()=>{
   if(text.split(/\s+/).filter(Boolean).length<3){note('Say or type a full sentence first – tap a “Start with” phrase if you’re stuck.');return}
   const st=CH.steps[CH.i],t=stepTicks(CH.q,st,text),got=t.filter(x=>x.ok).length;
   const prev=CH.best[CH.i]||0;let won=0;
-  if(got>prev){won=(got-prev)*(CH.used[CH.i]?TICK_COINS/2:TICK_COINS);CH.best[CH.i]=got;CH.coins+=won;S.coins+=won;S.xp+=won;save();drawHead()}
+  if(got>prev){won=Math.round((got-prev)*TICK_COINS*[1,.75,.5][CH.used[CH.i]||0]);CH.best[CH.i]=got;CH.coins+=won;S.coins+=won;S.xp+=won;save();drawHead()}
   $('cTicks').innerHTML=`<ul>${t.map(x=>`<li class="${x.ok?'ok':''}">${x.ok?'✓':'○'} ${esc(x.l)}${x.ok?'':` <small>– ${esc(x.tip)}</small>`}</li>`).join('')}</ul><p class="tmsg">${got===4?'Brilliant step!':got>=3?'Good step – can you tick the last box?':'Have a go at improving it, or move on.'}${won?` <b class="coin">+${won} coins</b>`:''}</p>`;
   if(won)popAt('vChain','+'+won);
   CH.checked=true;drawBtn();$('cScore').textContent=CH.coins+' coins';note('');
 };
 function popAt(v,t){const d=document.createElement('div');d.className='pop';d.textContent=t;$(v).appendChild(d);setTimeout(()=>d.remove(),1000)}
-$('cExample').onclick=()=>{if(!CH)return;CH.used[CH.i]=true;$('cEx').innerHTML='<b>Example:</b> '+hl(CH.q.model[CH.i]);$('cEx').classList.remove('hidden');$('cExample').disabled=true};
+/* ---------- Help when stuck: hints (free) → fill-the-gaps frame → full example ---------- */
+const HINTS={
+  point:['What is the main thing that would change for {biz}? Give one clear point.','Pick one advantage or effect – think about costs, sales, customers or staff.','Look at the question again. Which word tells you what to write about? Make one point that answers it.','If you were the owner of {biz}, what would you notice first?'],
+  explain:['Why is that true for {biz}? Find a fact or number in the case study to back it up.','Use “because…” and add a detail from the case study.','Which sentence in the case study proves your point? Use it in your own words.','Imagine a friend asks “why?” – how would you explain it?'],
+  develop:['What happens next? Would {biz}’s costs, sales or profit go up or down?','Think of a chain: this happens → so that happens → so the business…','Imagine you run {biz}. If that happens, what’s the knock-on effect?','Link it on with “…which means that…” – what does it lead to?'],
+  impact:['Finish with the effect on the business: revenue, costs, profit or survival.','So what? Why would the owner of {biz} care about this?','Does this help {biz} in the short term, the long term, or both?'],
+  counter:['What could go wrong? Argue the other side.','Why might {biz} NOT want to do this?','What is the strongest point for the other option?','Who might be unhappy with this – customers, staff, owners? Why?'],
+  judge:['Which do you think is better? Say it clearly – any choice is fine if you justify it.','Answer the question directly: should {biz} do it or not?','Start with “Overall…” and give your decision in one sentence.'],
+  depends:['What would make you change your mind? Try “it depends on…”.','What is the most important factor for {biz} here, and why?','Short term or long term – which matters more for {biz}?','What would need to be true for your decision to be right?']
+};
+function drawHelp(){const lv=CH.used[CH.i]||0;
+  $('cHint').textContent=CH.hintShown?'Another hint':'Stuck? Get a hint';
+  $('cExample').textContent=lv===0?'Fill-the-gaps help':lv===1?'Show me an example':'Example shown';
+  $('cExample').disabled=lv>=2;}
+function frame(s){
+  // few business terms to blank? give roughly the first half of the sentence for her to finish
+  const blanks=f=>(f.match(/class="gap"/g)||[]).length,whole=frame1(s),words=s.split(' ');
+  const cut=n=>frame1(words.slice(0,n).join(' ').replace(/[,;:]$/,''))+' <span class="gap">…</span>';
+  if(blanks(whole)>=2&&words.length<=24)return whole;
+  return cut(Math.max(5,Math.ceil(words.length*.5)));
+}
+function frame1(s){
+  // blank out the business terms, leaving first letters as clues; if none, give the first half
+  const L=s.toLowerCase(),spans=[],taken=new Array(s.length).fill(0);
+  for(const t of HLTERMS){const re=new RegExp('(^|[^a-z])('+t.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/[- ]/g,'[- ]')+'s?)(?![a-z])','g');let m;
+    while((m=re.exec(L))){const a=m.index+m[1].length,b=a+m[2].length;if(!taken.slice(a,b).some(Boolean)){spans.push([a,b]);taken.fill(1,a,b)}}}
+  if(!spans.length)return esc(s);
+  spans.sort((x,y)=>x[0]-y[0]);let out='',i=0;
+  for(const [a,b] of spans){out+=esc(s.slice(i,a))+'<span class="gap">'+s.slice(a,b).replace(/[A-Za-z]+/g,w=>w[0]+'_'.repeat(w.length-1))+'</span>';i=b}
+  return out+esc(s.slice(i));
+}
+$('cHint').onclick=()=>{if(!CH)return;const st=CH.steps[CH.i],list=HINTS[st.k];
+  const h=list[CH.hintN++%list.length].replace(/\{biz\}/g,CH.q.biz);
+  const n=normT($('cText').value),left=CH.q.terms.filter(t=>!has(n,t));
+  const pick=left.sort(()=>Math.random()-.5).slice(0,2);
+  $('cEx').innerHTML='<b>Hint:</b> '+esc(h)+(pick.length?`<br><small>Words that might help: ${pick.map(esc).join(', ')}</small>`:'');
+  $('cEx').classList.remove('hidden');CH.hintShown=true;drawHelp()};
+$('cExample').onclick=()=>{if(!CH)return;const lv=(CH.used[CH.i]||0)+1;if(lv>2)return;CH.used[CH.i]=lv;
+  const m=CH.q.model[CH.i];
+  $('cEx').innerHTML=lv===1?'<b>Fill the gaps</b> (say or type the whole sentence – coins for this step are now ¾):<br>'+frame(m):'<b>Example</b> (coins for this step are now half – try to put it in your own words):<br>'+hl(m);
+  $('cEx').classList.remove('hidden');drawHelp()};
 function nextStep(){
-  CH.texts[CH.i]=tidy($('cText').value);CH.i++;
+  CH.texts[CH.i]=tidy($('cText').value);CH.i++;CH.hintShown=false;
   if(CH.i>=CH.steps.length){finishChain();return}
   drawStep();
 }
