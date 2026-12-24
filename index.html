@@ -100,7 +100,11 @@ nav{display:flex;gap:8px}
 nav button{background:var(--card);color:var(--ink);min-height:40px}
 .hav{width:42px;height:42px;display:inline-block;vertical-align:middle;margin-right:8px;background:#ffffffaa;border-radius:50%;overflow:hidden}
 .hav svg{width:100%;height:100%}
-header h1{display:flex;align-items:center}
+header h1{display:flex;align-items:center;white-space:nowrap}
+.gswitch{font:600 13px/1 Figtree,system-ui,sans-serif;letter-spacing:0;color:var(--soft);text-decoration:none;margin-left:12px;padding:5px 10px;border-radius:999px;background:#ffffff80;white-space:nowrap}
+.gswitch:hover,.gswitch:focus-visible{color:var(--ink);background:#fff}
+.gfoot{text-align:center;font-size:13px;color:var(--soft);padding:0 16px 28px}
+.gfoot a{color:var(--soft)}
 .me{display:flex;align-items:flex-end;justify-content:center;gap:6px;background:var(--bg);border-radius:18px;padding:12px;margin-bottom:10px}
 .meav{width:130px}.mepet{width:80px}
 .stage{display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,4vw,28px)}
@@ -160,7 +164,7 @@ header h1{display:flex;align-items:center}
 </head>
 <body>
 <header><div class="hwrap">
-  <h1><span class="hav" id="hAv"></span>Latin vocab arena</h1>
+  <h1><span class="hav" id="hAv"></span>Latin vocab arena<a class="gswitch" href="business.html" title="Switch to Business arena">⇄ Business</a></h1>
   <div class="stat"><b id="sRank">Tiro</b><small id="sRankNext">Recruit</small><div class="rankbar"><i id="sRankBar"></i></div></div>
   <div class="stat"><b id="sCoins">0</b><small>denarii</small></div>
   <div class="stat"><b id="sDay">0</b><small>day streak</small></div>
@@ -266,6 +270,7 @@ header h1{display:flex;align-items:center}
   </div>
 </section>
 </main>
+<footer class="gfoot">Also revising GCSE Business? <a href="business.html">Switch to Business arena</a></footer>
 
 <dialog id="dlg"><h3 id="dTitle"></h3><div class="dart hidden" id="dArt"></div><p id="dText"></p><div class="code" id="dCode"></div><button id="dClose" style="background:var(--mint);color:var(--dark)">Optime!</button></dialog>
 

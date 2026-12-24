@@ -100,7 +100,11 @@ nav{display:flex;gap:8px}
 nav button{background:var(--card);color:var(--ink);min-height:40px}
 .hav{width:42px;height:42px;display:inline-block;vertical-align:middle;margin-right:8px;background:#ffffffaa;border-radius:50%;overflow:hidden}
 .hav svg{width:100%;height:100%}
-header h1{display:flex;align-items:center}
+header h1{display:flex;align-items:center;white-space:nowrap}
+.gswitch{font:600 13px/1 Figtree,system-ui,sans-serif;letter-spacing:0;color:var(--soft);text-decoration:none;margin-left:12px;padding:5px 10px;border-radius:999px;background:#ffffff80;white-space:nowrap}
+.gswitch:hover,.gswitch:focus-visible{color:var(--ink);background:#fff}
+.gfoot{text-align:center;font-size:13px;color:var(--soft);padding:0 16px 28px}
+.gfoot a{color:var(--soft)}
 .me{display:flex;align-items:flex-end;justify-content:center;gap:6px;background:var(--bg);border-radius:18px;padding:12px;margin-bottom:10px}
 .meav{width:130px}.mepet{width:80px}
 .stage{display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,4vw,28px)}
@@ -208,7 +212,7 @@ mark{background:#e5dbfb;color:inherit;border-radius:4px;padding:0 2px}
 </head>
 <body>
 <header><div class="hwrap">
-  <h1><span class="hav" id="hAv"></span>Business arena</h1>
+  <h1><span class="hav" id="hAv"></span>Business arena<a class="gswitch" href="./" title="Switch to Latin vocab arena">⇄ Latin</a></h1>
   <div class="stat"><b id="sRank">Intern</b><small id="sRankNext">Level 1</small><div class="rankbar"><i id="sRankBar"></i></div></div>
   <div class="stat"><b id="sCoins">0</b><small>coins</small></div>
   <div class="stat"><b id="sDay">0</b><small>day streak</small></div>
@@ -364,6 +368,7 @@ mark{background:#e5dbfb;color:inherit;border-radius:4px;padding:0 2px}
   </div>
 </section>
 </main>
+<footer class="gfoot">Also revising GCSE Latin? <a href="./">Switch to Latin vocab arena</a></footer>
 
 <dialog id="dlg"><h3 id="dTitle"></h3><div class="dart hidden" id="dArt"></div><p id="dText"></p><div class="code" id="dCode"></div><button id="dClose" style="background:var(--mint);color:var(--dark)">Great!</button></dialog>
 
