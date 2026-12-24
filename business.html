@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business arena</title>
+<meta name="description" content="A voice-answered revision game for AQA GCSE Business: key terms quiz and step-by-step practice for 6, 9 and 12 mark answers, with coins, avatars, pets and mystery crates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:#ece5fb;--band:#fff2bf;
+--card:#ffffff;--ink:#33304a;--soft:#6a6585;
+--mint:#c6b4f1;--pink:#ffd3a6;--blue:#fde99a;--rose:#9a5fc9;--dark:#33304a;
+--ok:#3a8a5e;--bad:#c45a7c;--line:#ebe5f4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,.latin{font-family:Figtree,system-ui,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px;font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+header{background:var(--band);color:var(--ink);padding:12px 16px}
+.hwrap{max-width:1000px;margin:auto;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+header h1{font-size:22px;margin:0;letter-spacing:.02em;color:var(--ink);flex:1 1 200px}
+.stat{display:flex;flex-direction:column;line-height:1.1}
+.stat b{font-size:20px}.stat small{color:var(--soft);font-size:13px}
+.rankbar{height:6px;background:#ffffffaa;border-radius:3px;margin-top:4px;width:120px;overflow:hidden}
+.rankbar i{display:block;height:100%;background:var(--mint);width:0;transition:width .5s}
+main{max-width:1000px;margin:auto;padding:20px 16px 48px}
+.card{background:var(--card);border-radius:20px;padding:24px;box-shadow:0 8px 24px #33304a14}
+.hidden{display:none!important}
+/* start */
+.start{display:grid;gap:20px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+@media(max-width:720px){.start{grid-template-columns:minmax(0,1fr)}}
+.start h2{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 10px}
+.start p{color:var(--soft);margin:0 0 16px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.opts button{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.opts button[aria-pressed=true]{background:var(--blue);color:var(--dark);border-color:var(--blue)}
+.go{background:var(--mint);color:var(--dark);font-size:20px;min-height:56px;width:100%;margin-top:6px}
+.lbl{font-weight:700;font-size:14px;margin:0 0 6px}
+.mastery{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px}
+.mbar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.mbar i{display:block;height:100%;background:var(--mint)}
+/* play */
+.play{text-align:center;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--soft);font-weight:600}
+.prog{height:8px;background:var(--line);border-radius:4px;margin:10px 0 0;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.latin{font-size:clamp(40px,9vw,76px);font-weight:800;line-height:1.05;margin:34px 0 6px;word-break:break-word}
+.pos{color:var(--soft);font-size:15px;margin-bottom:26px}
+.mic{width:120px;height:120px;border-radius:50%;background:var(--pink);color:var(--dark);display:inline-grid;place-items:center;padding:0;box-shadow:0 6px 0 #33304a22}
+.mic svg{width:52px;height:52px}
+.mic.on{background:var(--blue);color:var(--dark);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 18px #c6b4f155}}
+.meter{width:200px;max-width:70%;height:12px;margin:14px auto 0;background:var(--line);border-radius:6px;overflow:hidden;visibility:hidden}
+.meter.on{visibility:visible}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--blue));border-radius:6px;transition:width .08s}
+.heard{min-height:28px;margin:14px 0 4px;font-size:18px;color:var(--soft);font-style:italic}
+.typerow{display:flex;gap:8px;max-width:480px;margin:10px auto 0}
+.typerow input{flex:1;font-size:18px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);min-height:48px}
+.typerow button,.ghost{background:var(--ink);color:var(--card)}
+.ghost{background:transparent;color:var(--soft);border:2px solid var(--line);margin-top:14px}
+.feedback{min-height:70px;margin-top:18px;font-size:20px;font-weight:700}
+.feedback.ok{color:var(--ok)}.feedback.bad{color:var(--bad)}
+.feedback small{display:block;font-weight:400;font-size:16px;color:var(--soft)}
+.pop{position:absolute;left:50%;top:40%;transform:translateX(-50%);font:800 34px Figtree;color:var(--rose);pointer-events:none;animation:up 1s forwards}
+@keyframes up{to{transform:translate(-50%,-80px);opacity:0}}
+.streak{color:var(--rose);font-weight:800}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+/* end */
+.end h2{font-size:clamp(30px,5vw,44px);margin:0 0 8px;line-height:1.05}
+.big{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.big div{flex:1 1 120px;background:var(--line);border-radius:14px;padding:12px 16px}
+.big b{display:block;font-size:30px}
+.missed{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:6px}
+.missed li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0;flex-wrap:wrap}
+.missed .latin{font-size:18px;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row button{flex:1 1 160px}
+/* shop */
+.shop h2{margin:0 0 4px}
+.items{display:grid;gap:10px;margin:14px 0}
+.item{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:14px;padding:10px 14px;flex-wrap:wrap}
+.item span{flex:1 1 180px;font-weight:600}
+.coin{color:var(--rose);font-weight:800}
+.item button{background:var(--pink);color:var(--dark)}
+.item button:disabled{opacity:.4;cursor:not-allowed}
+.item .x{background:transparent;color:var(--soft);padding:0 10px}
+.add{display:flex;flex-wrap:wrap;gap:8px}
+.add input{flex:1 1 160px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);min-height:44px;font-size:16px}
+.add input[type=number]{flex:0 1 110px}
+.claims{font-size:14px;color:var(--soft)}
+dialog{border:0;border-radius:20px;padding:28px;background:var(--card);color:var(--ink);max-width:420px;text-align:center}
+dialog::backdrop{background:#33304a88}
+dialog h3{font-family:Figtree,sans-serif;font-size:28px;margin:0 0 8px;color:var(--rose)}
+.code{font:800 34px Figtree,sans-serif;letter-spacing:.1em;margin:12px 0}
+nav{display:flex;gap:8px}
+nav button{background:var(--card);color:var(--ink);min-height:40px}
+.hav{width:42px;height:42px;display:inline-block;vertical-align:middle;margin-right:8px;background:#ffffffaa;border-radius:50%;overflow:hidden}
+.hav svg{width:100%;height:100%}
+header h1{display:flex;align-items:center}
+.me{display:flex;align-items:flex-end;justify-content:center;gap:6px;background:var(--bg);border-radius:18px;padding:12px;margin-bottom:10px}
+.meav{width:130px}.mepet{width:80px}
+.stage{display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,4vw,28px)}
+.av{width:clamp(80px,20vw,110px)}.pet{width:clamp(56px,14vw,80px)}
+.av svg,.pet svg,.meav svg,.mepet svg{display:block;width:100%;height:auto}
+.bounce{animation:bounce .7s}
+@keyframes bounce{30%{transform:translateY(-16px) rotate(-4deg)}60%{transform:translateY(0)}80%{transform:translateY(-5px)}}
+.shake{animation:shake .25s 4}
+@keyframes shake{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabs button{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--dark)}
+.dress{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:640px){.dress{grid-template-columns:minmax(0,1fr)}}
+.bigav{background:var(--bg);border-radius:20px;padding:14px;text-align:center}
+.bigav svg{width:100%;max-width:200px;height:auto}
+@media(min-width:641px){.dressL{position:sticky;top:12px}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-bottom:16px}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:600;color:var(--ink);font-size:14px;line-height:1.2}
+.tile svg{width:70px;height:70px}
+.tile small{font-weight:800;color:var(--rose);font-size:13px}
+.tile[aria-pressed=true]{border-color:var(--blue);background:#fff6cc}
+.tile.sel{border-color:var(--pink);background:#fff3e4}
+.tile.rare{border-style:dashed}
+.crateBox{text-align:center}
+#crateArt{width:190px;margin:10px auto;display:block}
+#crateArt svg{width:100%;height:auto;overflow:visible}
+.crateWin{display:flex;align-items:center;gap:16px;background:var(--bg);border-radius:16px;padding:12px 16px;margin:10px 0}
+.crateWin>div:first-child{width:80px;flex:none}
+.crateWin svg{width:100%;height:auto}
+.crateWin .go{margin-top:8px;width:auto;font-size:17px;min-height:46px}
+.dart{width:160px;margin:4px auto 8px}
+.dart svg{width:100%;height:auto}
+.coinpile{font:800 44px Figtree,sans-serif;color:var(--rose);padding:20px 0}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.wsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 12px}
+.wsum div{border-radius:14px;padding:10px 14px;background:var(--line)}
+.wsum b{display:block;font-size:30px;line-height:1.1}
+.wsum .m{background:#e5dbfb}.wsum .l{background:#ffe3cc}.wsum .n{background:#efecf4}
+.wbar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#efecf4;margin-bottom:16px}
+.wbar i:first-child{background:var(--mint)}.wbar i:nth-child(2){background:var(--pink)}
+.wctl{display:grid;gap:10px;margin-bottom:8px}
+.wctl input{font-size:16px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);min-height:46px}
+.wctl .opts{margin:0}
+.wlist{list-style:none;padding:0;margin:0}
+.wlist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.wlist .latin{font-size:19px;margin:0;font-weight:800}
+.wlist small{color:var(--soft)}
+.wlist .mean{grid-column:1;font-size:15px}
+.wprog{grid-row:1/3;grid-column:2;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.dots{display:flex;gap:4px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line);border:1.5px solid #d6cfe6}
+.dots i.on{background:var(--mint);border-color:#9b82e0}
+.tag{font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.tag.m{background:#e5dbfb;color:#6a4bb8}.tag.l{background:#ffe3cc;color:#b0623a}.tag.n{background:#efecf4;color:var(--soft)}
+
+#qWord{font-size:clamp(21px,3.6vw,28px);font-weight:700;line-height:1.35;max-width:660px;margin:28px auto 8px}
+.start .go+.go{margin-top:10px}
+.go.alt{background:var(--pink)}
+.qlist{display:grid;gap:10px;margin:12px 0 20px}
+.qitem{display:grid;gap:4px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;color:var(--ink);font-weight:400;height:auto}
+.qitem:hover{border-color:var(--blue)}
+.qmeta{font-size:14px;color:var(--soft)}
+.qbiz{font-weight:800;font-size:18px}
+.qtext{font-size:16px}
+.qitem .tag{justify-self:start;margin-top:4px}
+.marks{border-radius:999px;padding:1px 10px;font-size:13px;font-weight:800;color:var(--dark)}
+.marks.m6{background:#e5dbfb}.marks.m9{background:#fff0bd}.marks.m12{background:#ffe3cc}
+.real{background:var(--bg);border-radius:16px;padding:14px 18px}
+.real ul{margin:6px 0 0;padding-left:20px}.real li{margin:4px 0}
+.real a{color:var(--ink);font-weight:700}
+.chain .top{margin-bottom:6px}
+.link{background:transparent;color:var(--ink);padding:0;min-height:36px;text-decoration:underline}
+.steps{display:flex;gap:6px;margin:6px 0 14px}
+.steps i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.steps i.on{background:var(--mint)}.steps i.cur{background:var(--blue)}
+.case{background:var(--bg);border-radius:16px;padding:14px 18px;margin-bottom:12px}
+.case p{margin:0 0 8px}.case .lbl{margin:0 0 4px}
+.cq{font-weight:800;font-size:18px;margin:6px 0 0!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.chips .lbl{margin:0 4px 0 0}
+.chip{background:#fff6cc;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600;color:var(--ink)}
+button.chip{min-height:36px;border:2px solid var(--blue);background:var(--card);padding:0 14px}
+.built{margin:10px 0}.built p{margin:4px 0 0;background:#fdfcff;border:2px dashed var(--line);border-radius:14px;padding:10px 14px}
+.built .next{color:var(--soft)}
+.stepbox{border-top:2px solid var(--line);padding-top:12px;margin-top:8px}
+.steptitle{font-weight:800;font-size:20px;margin:0}
+#cText{width:100%;font:inherit;font-size:18px;line-height:1.45;border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;resize:vertical;min-height:110px;color:var(--ink);background:#fff}
+.crow{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.crow .meter{margin:0;flex:1}
+.mic.small{width:72px;height:72px;flex:none}.mic.small svg{width:34px;height:34px}
+.ticks ul{list-style:none;padding:0;margin:8px 0}
+.ticks li{padding:3px 0;color:var(--bad);font-weight:600}
+.ticks li.ok{color:var(--ok)}.ticks li small{color:var(--soft);font-weight:400}
+.tmsg{margin:4px 0 10px;font-weight:700}
+.example{background:#fff3e4;border-radius:14px;padding:10px 14px}
+.ans p{margin:0;background:#fdfcff;border:2px solid var(--line);border-radius:14px;padding:12px 16px;line-height:1.6}
+.ans.model p{background:#f5f0ff}
+mark{background:#e5dbfb;color:inherit;border-radius:4px;padding:0 2px}
+.check{list-style:none;padding:0;margin:6px 0 16px}.check li{padding:4px 0}
+.check input{width:20px;height:20px;vertical-align:middle;margin-right:6px}
+.chain{position:relative}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+  <h1><span class="hav" id="hAv"></span>Business arena</h1>
+  <div class="stat"><b id="sRank">Intern</b><small id="sRankNext">Level 1</small><div class="rankbar"><i id="sRankBar"></i></div></div>
+  <div class="stat"><b id="sCoins">0</b><small>coins</small></div>
+  <div class="stat"><b id="sDay">0</b><small>day streak</small></div>
+  <nav><button id="navPlay">Play</button><button id="navAns">Long answers</button><button id="navWords">Terms</button><button id="navShop">Shop</button></nav>
+</div></header>
+
+<main>
+<section id="vStart" class="start">
+  <div class="card">
+    <h2>Ready to talk business?</h2>
+    <p><b>Key terms quiz:</b> a definition appears – say the business term (or type it). <b>Long answers:</b> build 6, 9 and 12 mark answers one step at a time, using the right linking phrases. Both earn coins and move you up the ranks.</p>
+    <p class="lbl">Key terms quiz: which topic?</p>
+    <div class="opts" id="optSet"></div>
+    <p class="lbl">How many?</p>
+    <div class="opts" id="optLen"></div>
+    <p class="lbl">Voice</p>
+    <div class="opts" id="optVoice"></div>
+    <p class="note" id="voiceHint" style="margin:-8px 0 14px"></p>
+    <button class="go" id="goBtn">Start key terms quiz</button><button class="go alt" id="goAns">Build a long answer</button>
+  </div>
+  <div class="card">
+    <div class="me"><div class="meav" id="sAv"></div><div class="mepet" id="sPet"></div></div>
+    <p class="note" id="sPetNote" style="margin:0 0 10px"></p>
+    <div class="row" style="margin-bottom:8px"><button class="ghost" id="dressBtn" style="margin:0">Dress up</button><button class="ghost" id="sCrateBtn" style="margin:0">Mystery crates</button></div>
+    <p class="note" id="sCrates" style="margin:0 0 18px"></p>
+    <p class="lbl">Progress</p>
+    <div class="mastery" id="mastery"></div>
+    <p class="note">A term counts as mastered after you get it right first time in three rounds. Terms you miss come back more often. Points for your rank: 1 for each term mastered, 5 for each long-answer question completed.</p>
+    <button class="ghost" id="seeWords" style="margin-top:4px">See all terms</button>
+  </div>
+</section>
+
+<section id="vPlay" class="card play hidden">
+  <div class="top"><span id="qNum">1 / 10</span><span id="qStreak"></span><span id="qScore">0 pts</span></div>
+  <div class="prog"><i id="qProg"></i></div>
+  <div id="qWord"></div>
+  <div class="pos" id="qPos"></div>
+  <div class="stage"><div class="av" id="pAv"></div>
+  <button class="mic" id="micBtn" aria-label="Answer by voice"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg></button>
+  <div class="pet" id="pPet"></div></div>
+  <div class="meter" id="meter" role="meter" aria-label="Microphone volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="meterBar"></i></div>
+  <div class="heard" id="heard"></div>
+  <form class="typerow" id="typeForm"><input id="typeIn" autocomplete="off" placeholder="…or type the term" aria-label="Type the business term"><button>Check</button></form>
+  <div class="feedback" id="fb"></div>
+  <button class="ghost" id="skipBtn">I don't know – show me</button>
+  <p class="note micnote" id="micNote" aria-live="polite"></p>
+</section>
+
+<section id="vEnd" class="card end hidden">
+  <h2 id="eTitle">Round complete</h2>
+  <p id="eSub" style="color:var(--soft)"></p>
+  <div id="eCrate" class="crateWin hidden"><div id="eCrateArt"></div><div><b>You earned a mystery crate!</b><br><button class="go" id="eCrateBtn">Open it now</button></div></div>
+  <p class="note" id="eNext"></p>
+  <div class="big">
+    <div><b id="eRight">0</b>correct</div>
+    <div><b id="eCoins">0</b>coins won</div>
+    <div><b id="eBest">0</b>best streak</div>
+  </div>
+  <p class="lbl" id="eMissLbl">Terms to look at again</p>
+  <ul class="missed" id="eMissed"></ul>
+  <div class="row"><button class="go" id="againBtn">Play again</button><button class="ghost" id="toShop" style="margin-top:6px">Shop</button></div>
+</section>
+
+<section id="vWords" class="card hidden">
+  <h2 style="margin:0">All key terms</h2>
+  <div class="wsum" id="wSum"></div>
+  <div class="wbar" id="wBar"></div>
+  <div class="wctl">
+    <input id="wSearch" type="search" placeholder="Search terms or definitions" aria-label="Search terms" autocomplete="off">
+    <div class="opts" id="wGroup"></div>
+    <div class="opts" id="wStat"></div>
+  </div>
+  <p class="note" id="wCount"></p>
+  <ul class="wlist" id="wList"></ul>
+</section>
+
+
+<section id="vList" class="card hidden">
+  <h2 style="margin:0 0 4px">Build a long answer</h2>
+  <p style="color:var(--soft);margin:0 0 12px">Pick a question. You’ll build the answer one step at a time – say each step out loud (or type it), and the game checks you’ve used a linking phrase, a business term and the case study.</p>
+  <div class="opts" id="qFilter"></div>
+  <p class="note" id="qCount" style="margin:0"></p>
+  <div class="qlist" id="qList"></div>
+  <div class="real">
+    <p class="lbl">Practise with real AQA papers too</p>
+    <p class="note" style="margin:0">The questions here were written for this game in the AQA style – they are not real exam questions. For the real thing, use AQA’s own papers and mark schemes:</p>
+    <ul>
+      <li><a href="https://www.aqa.org.uk/find-past-papers-and-mark-schemes" target="_blank" rel="noopener">AQA past papers and mark schemes</a> (choose GCSE Business 8132)</li>
+      <li><a href="https://filestore.aqa.org.uk/resources/business/AQA-81321-EX-S1.PDF" target="_blank" rel="noopener">Paper 1: example answers with examiner comments</a></li>
+      <li><a href="https://filestore.aqa.org.uk/resources/business/AQA-81322-EX-S1.PDF" target="_blank" rel="noopener">Paper 2: example answers with examiner comments</a></li>
+      <li><a href="https://www.aqa.org.uk/resources/business/gcse/business/teach/subject-specific-vocabulary" target="_blank" rel="noopener">AQA’s official list of business terms</a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="vChain" class="card chain hidden">
+  <div class="top"><button type="button" class="link" id="cBack">← All questions</button><span id="cMarks"></span><span id="cScore">0 coins</span></div>
+  <div class="steps" id="cSteps"></div>
+  <div class="case"><p class="lbl" id="cBiz"></p><p id="cCase"></p><p class="cq" id="cQ"></p></div>
+  <div class="chips" id="cTerms"></div>
+  <div class="built" id="cBuilt"></div>
+  <div id="cStepBox" class="stepbox">
+    <p class="steptitle" id="cStepT"></p>
+    <p class="note" id="cStepH" style="margin:2px 0 0"></p>
+    <div class="chips" id="cStarters"></div>
+    <textarea id="cText" rows="3" placeholder="Tap the mic and say this step, or type it here…" aria-label="Your sentence for this step"></textarea>
+    <div class="crow"><button type="button" class="mic small" id="cMic" aria-label="Answer by voice"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg></button><div class="meter" role="meter" aria-label="Microphone volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div>
+    <div class="ticks" id="cTicks" aria-live="polite"></div>
+    <div class="row"><button type="button" class="go" id="cCheck" style="margin:0">Check this step</button><button type="button" class="ghost" id="cExample" style="margin:0">Stuck? Show an example</button></div>
+    <p class="example hidden" id="cEx"></p>
+    <p class="note micnote" aria-live="polite"></p>
+  </div>
+  <div id="cDone" class="hidden">
+    <h2 id="cDoneT" style="margin:6px 0 4px">Answer complete!</h2>
+    <p id="cDoneSub" style="color:var(--soft);margin:0 0 10px"></p>
+    <button type="button" class="go alt hidden" id="cCrate" style="margin:0 0 14px">Open your mystery crate</button>
+    <p class="lbl">Your answer</p><div class="ans" id="cMine"></div>
+    <p class="lbl" style="margin-top:14px">Example answer</p><div class="ans model" id="cModel"></div>
+    <p class="note" style="margin-top:6px">Linking phrases are in <b>bold</b> and business terms are <mark>highlighted</mark>. This example was written for practice – your teacher is the best judge of what scores top marks.</p>
+    <p class="lbl" style="margin-top:14px">Check your answer: did you…</p>
+    <ul class="check" id="cCheckList"></ul>
+    <div class="row"><button type="button" class="go" id="cNext">Next question</button><button type="button" class="ghost" id="cAgain" style="margin-top:6px">Try this one again</button></div>
+  </div>
+</section>
+
+<section id="vShop" class="card shop hidden">
+  <h2>Shop</h2>
+  <div class="tabs" id="tabs"><button type="button" data-t="avatar">My avatar</button><button type="button" data-t="pets">Pets</button><button type="button" data-t="crates">Mystery crates</button><button type="button" data-t="real">Real rewards</button></div>
+  <div id="t-avatar" class="dress">
+    <div class="dressL"><div class="bigav" id="bigAv"></div><div id="avBuy" style="margin-top:10px"></div><p class="note">Tap something you own to wear it (tap again to take it off). Tap something new to try it on first.</p></div>
+    <div id="avTiles"></div>
+  </div>
+  <div id="t-pets" class="hidden">
+    <p style="color:var(--soft);margin:0 0 12px">Your pet sits next to you while you play. It sleeps until you’ve played that day, and grows bigger at a 3-day and a 7-day streak.</p>
+    <div class="tiles" id="petTiles"></div>
+    <div id="petBuy"></div>
+  </div>
+  <div id="t-crates" class="hidden crateBox">
+    <div id="crateArt"></div>
+    <p style="font-weight:800;font-size:20px;margin:0" id="crateCount"></p>
+    <p class="note" id="crateNext"></p>
+    <p class="note">Crates hold coins, sometimes a jackpot, shop items, or rare items you can’t buy anywhere else.</p>
+    <div class="row" style="max-width:460px;margin:12px auto 0"><button class="go" id="openCrate">Open a crate</button><button class="ghost" id="buyCrate" style="margin-top:6px">Buy a crate – 400 coins</button></div>
+  </div>
+  <div id="t-real" class="hidden">
+  <p style="color:var(--soft);margin:0">Spend your coins on real rewards. A parent can change the rewards and prices below.</p>
+  <div class="items" id="items"></div>
+  <p class="lbl">Add a reward (parents)</p>
+  <form class="add" id="addForm"><input id="addName" placeholder="e.g. Choose Friday's takeaway" aria-label="Reward name"><input id="addCost" type="number" min="1" placeholder="Cost" aria-label="Cost in coins"><button style="background:var(--ink);color:var(--card)">Add</button></form>
+  <p class="lbl" style="margin-top:20px">Claimed rewards</p>
+  <div class="claims" id="claims">None yet.</div>
+  </div>
+</section>
+</main>
+
+<dialog id="dlg"><h3 id="dTitle"></h3><div class="dart hidden" id="dArt"></div><p id="dText"></p><div class="code" id="dCode"></div><button id="dClose" style="background:var(--mint);color:var(--dark)">Great!</button></dialog>
+
+<script>
+{
+/* ---------- Key terms: AQA GCSE Business (8132) topics, definitions written for this game — term | other accepted answers (/) | definition | topic ---------- */
+const RAW=`entrepreneur|enterprising person|A person who takes a risk to start a business, hoping to make a profit|rw
+sole trader|sole proprietor|A business owned and run by one person, who has unlimited liability|rw
+partnership|partners|A business owned by two or more people who share the decisions, risks and profits|rw
+private limited company|ltd/private limited|A company whose shares are sold privately, often to family and friends, and whose owners have limited liability|rw
+public limited company|plc|A company whose shares can be bought and sold by the public on the stock exchange|rw
+limited liability||Owners can only lose the money they invested if the business fails, not their personal belongings|rw
+unlimited liability||Owners are personally responsible for all of the business’s debts, so they could lose their own possessions|rw
+not-for-profit organisation|not for profit/charity/social enterprise|An organisation that aims to help a cause rather than to make money for its owners|rw
+franchise|franchising|The right to sell another firm’s products under its brand name, in return for a fee and a share of the profits|rw
+stakeholder|stakeholders|Any person or group affected by, or interested in, the actions of a business|rw
+shareholder|shareholders/shareholder|A person who owns part of a company by buying shares in it|rw
+business plan||A document that sets out a business idea, its aims and how they will be achieved, often used to get finance|rw
+objectives|business objectives/smart objectives|Specific, measurable targets set to help a business reach its long-term aims|rw
+survival||The main aim of most new businesses: simply staying open, especially in the first year|rw
+market share||The percentage of all the sales in a market that one business has|rw
+location||Where a business chooses to set up, based on factors such as costs, customers, workers and competitors|rw
+primary sector||Business activity that takes raw materials from the earth, such as farming, fishing and mining|rw
+secondary sector|manufacturing|Business activity that turns raw materials into finished products|rw
+tertiary sector|service sector|Business activity that provides services, such as shops, banks and hairdressers|rw
+opportunity cost||The next best alternative given up when a choice is made|rw
+added value||The difference between the price of a product and the cost of the materials used to make it|rw
+organic growth|internal growth|When a business grows by expanding its own activities, such as opening new branches|rw
+external growth|inorganic growth|When a business grows by merging with or taking over another business|rw
+merger||When two businesses agree to join together to form one new business|rw
+takeover|acquisition|When one business buys enough shares to gain control of another business|rw
+economies of scale||Falling average costs per unit as a business grows and produces more|rw
+diseconomies of scale||Rising average costs per unit when a business becomes too large to run efficiently|rw
+ethics|ethical/ethical behaviour|Doing what is morally right, even when the law does not require it|inf
+sustainability|sustainable|Meeting today’s needs without harming the ability of future generations to meet theirs|inf
+e-commerce|ecommerce/online selling|Buying and selling goods and services over the internet|inf
+digital communication||Using technology such as email, social media and apps to share information with customers and staff|inf
+interest rate|interest rates/interest|The cost of borrowing money, and the reward for saving it|inf
+unemployment||When people who are willing and able to work cannot find a job|inf
+consumer income|disposable income/income|The amount of money customers have available to spend|inf
+exchange rate|exchange rates|The price of one currency in terms of another currency|inf
+globalisation||The world becoming more connected, with businesses buying and selling in many countries|inf
+imports|import|Goods and services bought from other countries|inf
+exports|export|Goods and services sold to other countries|inf
+legislation|laws/law|Laws passed by the government that businesses must follow|inf
+consumer law|consumer rights|Laws that protect customers, for example making sure products are as described and fit for purpose|inf
+employment law|employment laws|Laws that protect workers, for example on pay, discrimination and health and safety|inf
+national minimum wage|minimum wage/national living wage/living wage|The lowest hourly rate of pay that employers are legally allowed to pay workers|inf
+competition|competitors|Other businesses selling similar products to the same customers|inf
+risk||The chance that something will go wrong, such as a business losing money or failing|inf
+uncertainty||Not knowing what will happen in the future, which makes planning harder|inf
+job production||Making one-off products, each made to a customer’s own requirements|ops
+flow production|mass production|Making large numbers of identical products continuously, often on a production line|ops
+batch production||Making a group of identical products together, then switching to make a different group|ops
+efficiency|efficient|Producing goods using as few resources as possible|ops
+productivity|labour productivity|The amount of output produced per worker in a set period of time|ops
+automation|automated|Using machines and technology to do work that used to be done by people|ops
+lean production||Ways of cutting waste in production, such as just-in-time stock control|ops
+just in time|jit/just-in-time|Keeping as little stock as possible, and ordering supplies only when they are needed|ops
+just in case|buffer stock|Keeping extra stock in case demand suddenly rises or deliveries are late|ops
+procurement|purchasing|Finding and buying the supplies a business needs|ops
+supplier|suppliers|A business that provides another business with goods, materials or services|ops
+logistics||Getting the right goods to the right place at the right time|ops
+quality control||Checking products at the end of production to find any faults|ops
+quality assurance||Checking quality at every stage of production so that faults don’t happen|ops
+total quality management|tqm|An approach where every worker is responsible for quality all of the time|ops
+customer service||How a business looks after its customers before, during and after a sale|ops
+after-sales service|after sales service|Help given to customers after they have bought a product, such as repairs or advice|ops
+organisational structure|organisation structure|How a business is arranged, showing job roles and who reports to whom|hr
+hierarchy||The levels of authority in a business, from the top to the bottom|hr
+span of control||The number of workers that a manager is directly responsible for|hr
+chain of command||The route through which instructions are passed down a business|hr
+delegation|delegate/delegating|Passing the authority to do a task down to someone lower in the business|hr
+centralisation|centralised|When most decisions are made by senior managers at head office|hr
+decentralisation|decentralised|When decision-making is spread out to managers in branches or departments|hr
+recruitment|recruiting|The process of finding and hiring the best person for a job|hr
+job description||A document describing the duties and responsibilities of a job|hr
+person specification||A document describing the skills, qualifications and qualities needed for a job|hr
+internal recruitment||Filling a job with someone who already works for the business|hr
+external recruitment||Filling a job with someone from outside the business|hr
+induction training|induction|Training that introduces a new worker to the business and their role|hr
+on-the-job training|on the job training|Training a worker while they do their job, often by watching an experienced colleague|hr
+off-the-job training|off the job training|Training that takes place away from the workplace, such as at a college or on a course|hr
+motivation|motivated|The reasons that make people want to work hard|hr
+commission||Extra pay given to a worker for each sale they make|hr
+bonus|bonuses|A one-off extra payment as a reward for good performance|hr
+fringe benefits|perks|Extra rewards given to workers on top of their pay, such as a company car or gym membership|hr
+job rotation||Moving workers between different jobs to give them variety|hr
+job enrichment||Giving workers more responsible and challenging tasks|hr
+salary|salaries|Pay that is a fixed amount for the year, usually paid monthly|hr
+wages|wage|Pay based on the number of hours worked, usually paid weekly|hr
+part-time|part time|Working fewer hours each week than a full-time worker|hr
+zero-hours contract|zero hours contract/zero hours|A contract where the employer does not guarantee any hours of work each week|hr
+labour turnover|staff turnover|The proportion of workers who leave a business over a period of time|hr
+market research||Collecting information about customers, competitors and the market to help make decisions|mkt
+primary research|field research|Collecting new information first-hand, for example with surveys, interviews or focus groups|mkt
+secondary research|desk research|Using information that has already been collected by someone else|mkt
+qualitative data|qualitative|Information about people’s opinions and feelings, which is hard to measure|mkt
+quantitative data|quantitative|Information that can be measured and written as numbers|mkt
+market segmentation|segmentation|Dividing a market into groups of customers with similar needs, such as by age or income|mkt
+target market||The particular group of customers that a business aims to sell to|mkt
+marketing mix|four ps/4ps/the four ps|The four parts of marketing: product, price, promotion and place|mkt
+product life cycle||The stages a product goes through: development, introduction, growth, maturity and decline|mkt
+extension strategy|extension strategies|Ways of stopping a product going into decline, such as updating it or finding new markets|mkt
+product portfolio|product range|All the different products that a business sells|mkt
+unique selling point|usp/unique selling proposition|A feature that makes a product different from those of its competitors|mkt
+brand|branding|A name, logo or design that makes a product easy to recognise and stand out from others|mkt
+penetration pricing||Setting a low price when a product is launched to attract customers quickly|mkt
+price skimming|skimming|Setting a high price when a new product is launched, then lowering it later|mkt
+competitive pricing||Setting a price close to competitors’ prices|mkt
+cost-plus pricing|cost plus pricing/cost plus|Setting a price by adding a percentage on top of the cost of making the product|mkt
+promotional pricing|promotion pricing|Cutting prices for a short time, for example with sales and special offers|mkt
+sales promotion|sales promotions|Short-term offers to boost sales, such as buy one get one free or money-off coupons|mkt
+sponsorship||Paying to have a brand linked with an event, team or person|mkt
+social media marketing|social media|Promoting a product on platforms such as Instagram or TikTok|mkt
+distribution channel|channel of distribution/distribution|The route a product takes from the maker to the customer|mkt
+retailer|retailers|A business that sells products to the final customer|mkt
+wholesaler|wholesalers|A business that buys in bulk from makers and sells smaller amounts to retailers|mkt
+demand||How much of a product customers want to buy at a given price|mkt
+customer loyalty|loyalty/loyal customers|When customers keep buying from the same business rather than from its competitors|mkt
+revenue|sales revenue/turnover|The money a business receives from selling its products: price × quantity sold|fin
+fixed costs|fixed cost|Costs that do not change when output changes, such as rent|fin
+variable costs|variable cost|Costs that change directly with output, such as raw materials|fin
+total costs|total cost|Fixed costs added to variable costs|fin
+profit||The money left over when total costs are taken away from revenue|fin
+gross profit||Revenue minus the cost of sales|fin
+net profit||Gross profit minus all the other expenses, such as rent and wages|fin
+break-even|breakeven/break even/break-even point|The level of output where total revenue equals total costs, so there is no profit or loss|fin
+margin of safety||The difference between actual sales and break-even sales|fin
+cash flow|cashflow|The movement of money into and out of a business|fin
+cash flow forecast|cashflow forecast|A prediction of the money that will come into and go out of a business over the coming months|fin
+net cash flow|net cashflow|Cash inflows minus cash outflows over a period of time|fin
+overdraft||An arrangement letting a business take more money out of its bank account than it has in it, up to a limit|fin
+loan|bank loan|A sum of money borrowed and paid back, with interest, over a set period|fin
+trade credit||When a supplier lets a business pay for goods some time after it receives them|fin
+retained profit||Profit kept in the business to pay for future growth|fin
+crowdfunding||Raising money by collecting small amounts from a large number of people, usually online|fin
+share capital|selling shares|Money raised by selling shares in a company|fin
+venture capital||Money from investors who put money into small, risky businesses in return for part-ownership|fin
+average rate of return|arr|A measure of how profitable an investment is each year, as a percentage of what it cost|fin
+income statement|profit and loss account|A financial statement showing a business’s revenue, costs and profit over a year|fin
+statement of financial position|balance sheet|A financial statement showing what a business owns and owes at a point in time|fin
+assets|asset|Things a business owns, such as buildings, machinery and cash|fin
+liabilities|liability|Money a business owes to others, such as loans|fin
+profit margin|net profit margin/gross profit margin|Profit shown as a percentage of revenue|fin
+investment|invest|Spending money now, for example on new equipment, in the hope of earning more in the future|fin`;
+const POSN={rw:'Business in the real world',inf:'Influences on business',ops:'Business operations',hr:'Human resources',mkt:'Marketing',fin:'Finance'};
+const wid=t=>t.toLowerCase();
+const WORDS=RAW.split('\n').map(l=>{const [t,alt,d,p]=l.split('|');return{id:wid(t),la:d,term:t,m:[t,...(alt?alt.split('/'):[])],p,show:t}});
+
+/* ---------- Long-answer practice: original AQA-style questions (not real exam questions) ---------- */
+// steps come from the question type; model[] has one example sentence per step
+const STEPS={
+  analyse:[
+    {k:'point',t:'Make your point',h:'Say one clear point, using a business term.',s:['One benefit is that…','One way is…','One reason is…']},
+    {k:'explain',t:'Explain why',h:'Explain why, using a detail from the case study.',s:['This is because…','For example, …','As the case study shows, …']},
+    {k:'develop',t:'Say what it leads to',h:'Add the next link in the chain.',s:['This means that…','This leads to…','As a result, …']},
+    {k:'impact',t:'Finish the chain',h:'What is the final effect on the business – sales, costs, profit, survival?',s:['Therefore, …','Which could mean that…','This would increase/reduce…']}],
+  justify:[
+    {k:'point',t:'Option 1',h:'Give a point about option 1, using the case study.',s:['Option 1 would…','By choosing option 1, …']},
+    {k:'develop',t:'Develop option 1',h:'Say what this leads to – or a problem with it.',s:['This means that…','This leads to…','However, …']},
+    {k:'counter',t:'Option 2',h:'Now give a point about option 2.',s:['However, option 2…','On the other hand, option 2…']},
+    {k:'develop',t:'Develop option 2',h:'Say what this leads to, using the case study.',s:['This would lead to…','This means that…','But…']},
+    {k:'judge',t:'Make your decision',h:'Say which option you recommend.',s:['Overall, I recommend option…','I would choose option…']},
+    {k:'depends',t:'Justify it',h:'Say why it is better than the other option – what matters most here?',s:['This is because…','The most important factor is…','It depends on…']}],
+  evaluate:[
+    {k:'point',t:'One side',h:'Give one advantage or argument for, using a business term.',s:['One advantage is that…','One reason to … is…']},
+    {k:'develop',t:'Develop it',h:'Build the chain: why, and what does it lead to?',s:['This means that…','which leads to…','As a result, …']},
+    {k:'counter',t:'The other side',h:'Give an argument against.',s:['However, …','On the other hand, …']},
+    {k:'develop',t:'Develop it',h:'Build this chain too, using the case study.',s:['This could lead to…','This means that…','Also, …']},
+    {k:'judge',t:'Your judgement',h:'Answer the question: overall, should they?',s:['Overall, I think…','In conclusion, …']},
+    {k:'depends',t:'It depends on…',h:'What would change your answer? Mention what it depends on.',s:['However, it depends on…','This is especially true if…','In the long term, …']}]
+};
+const LINKS={
+  point:['one','firstly','first','option','advantage','benefit','reason','way'],
+  explain:['because','for example','as','since','due to','this is'],
+  develop:['this means','which means','means that','leads to','lead to','as a result','therefore','so','resulting','consequently','which could','this would','would','also','but','however'],
+  impact:['therefore','as a result','which means','this means','so','leads to','could','would','increase','reduce','fall','rise','grow'],
+  counter:['however','on the other hand','although','but','whereas','alternatively','option two','option 2'],
+  judge:['overall','i recommend','recommend','i would choose','choose','i think','in conclusion','should','best'],
+  depends:['depends','because','if','unless','most important','long term','short term','especially','however']
+};
+const QS=[
+{id:'petal',marks:6,type:'analyse',topic:'ops',biz:'Petal & Stem',
+ case:'Petal & Stem is a small florist in Cheltenham run by Asha. Half of its orders now come through its website. Asha buys one large delivery of flowers every Monday, but about 20% of the flowers wilt before they are sold. She is thinking of switching to just-in-time stock control, with a small delivery from her supplier every day.',
+ q:'Analyse one benefit to Petal & Stem of using just-in-time stock control.',
+ terms:['just in time','stock','waste','variable costs','profit','cash flow','supplier'],
+ ctx:['petal','stem','asha','flower','flowers','wilt','florist','delivery','deliveries','20'],
+ model:['One benefit of just-in-time stock control is that Petal & Stem would waste fewer flowers.','This is because flowers are perishable, and at the moment about 20% of Asha’s weekly delivery wilts before it is sold.','With daily deliveries she would only buy the flowers she needs for that day’s orders, which means her stock costs would fall.','As a result, Petal & Stem would make more profit on each order, and less cash would be tied up in stock, which would improve its cash flow.']},
+{id:'kickoff',marks:6,type:'analyse',topic:'hr',biz:'Kick Off Sports',
+ case:'Kick Off Sports has eight shops selling football and gym kit. Its sales staff are paid the national minimum wage. Sales have been flat for two years, and labour turnover is high at 30% a year. The owners are thinking of paying staff 5% commission on everything they sell.',
+ q:'Analyse one way that paying commission could affect Kick Off Sports.',
+ terms:['commission','motivation','customer service','revenue','labour turnover','recruitment','costs'],
+ ctx:['kick','sports','football','gym','kit','minimum wage','30','5','eight','flat'],
+ model:['One way commission could affect Kick Off Sports is by increasing staff motivation.','This is because staff are only paid the minimum wage, so earning 5% on every sale gives them a financial reason to work harder.','This means staff are likely to give better customer service, for example helping customers find the right football boots, which leads to more sales.','As a result, Kick Off Sports’ revenue could grow after two years of flat sales, and better-paid staff may stay longer, cutting its 30% labour turnover and its recruitment costs.']},
+{id:'glowup',marks:6,type:'analyse',topic:'mkt',biz:'Glow Up',
+ case:'Glow Up is a new brand of vegan skincare aimed at 16–24 year olds. It has a small marketing budget of £5,000. Its founder, Mia, plans to promote the products mainly on TikTok and Instagram, using short videos and paying small influencers to review them.',
+ q:'Analyse one benefit to Glow Up of using social media to promote its products.',
+ terms:['social media marketing','target market','promotion','brand','sales','customer loyalty','revenue'],
+ ctx:['glow','mia','vegan','skincare','tiktok','instagram','influencer','influencers','16','24','5000','5,000','video','videos','budget','young'],
+ model:['One benefit of social media for Glow Up is that it can reach its target market directly.','This is because most 16–24 year olds use TikTok and Instagram every day, so short videos and influencer reviews will be seen by the people most likely to buy vegan skincare.','This means Glow Up’s small £5,000 budget is spent efficiently, as it isn’t wasted on people outside the target market, which leads to more sales for every pound spent.','As a result, Glow Up can build its brand and customer loyalty quickly, helping a new business increase its revenue and survive its first year.']},
+{id:'harbour',marks:6,type:'analyse',topic:'fin',biz:'Harbour Kitchen',
+ case:'Harbour Kitchen is a café in a seaside town. In summer it is very busy, but from November to February it has few customers. Its cash flow forecast shows negative net cash flow in these months, but it still has to pay rent and wages. The owner, Tom, is thinking of arranging an overdraft with his bank.',
+ q:'Analyse one way an overdraft could help Harbour Kitchen.',
+ terms:['overdraft','cash flow','net cash flow','fixed costs','interest','cash flow forecast','survival'],
+ ctx:['harbour','kitchen','tom','cafe','café','seaside','summer','winter','november','february','rent','wages','quiet'],
+ model:['One way an overdraft could help Harbour Kitchen is by letting it pay its bills during the quiet winter months.','This is because its cash flow forecast shows negative net cash flow from November to February, but fixed costs such as rent and wages still have to be paid.','An overdraft lets Tom take out more money than is in the account, up to a limit, which means he can pay staff and the landlord on time even when few customers come in.','As a result, Harbour Kitchen can survive the winter, and it only pays interest on the amount it uses, which it can pay back when summer revenue comes in.']},
+{id:'crumb',marks:9,type:'justify',topic:'mkt',biz:'Crumb & Co',
+ case:'Crumb & Co is a bakery chain with 12 shops. It is launching a new range of high-protein brownies aimed at gym-goers. Two competitors already sell protein snacks for about £2.50.\nOption 1: Penetration pricing – launch the brownies at £1.80.\nOption 2: Price skimming – launch the brownies at £3.50.',
+ q:'Justify which option Crumb & Co should choose.',
+ terms:['penetration pricing','price skimming','competitors','market share','unique selling point','profit','customer loyalty'],
+ ctx:['crumb','bakery','brownie','brownies','protein','gym','12','2.50','1.80','3.50','option'],
+ model:['Option 1, penetration pricing, would make Crumb & Co’s brownies 70p cheaper than its competitors’ protein snacks.','This means gym-goers are likely to try the new brownies instead of the snacks they usually buy, which would help Crumb & Co win market share quickly.','However, option 2, price skimming, would earn Crumb & Co more profit on each brownie, as £3.50 is well above competitors’ prices.','But price skimming works best when a product has a strong unique selling point and no competition, and here two competitors already sell protein snacks, so customers may not pay £3.50.','Overall, I recommend option 1, penetration pricing.','This is because the market already has competitors, so getting customers to try the brownies matters most; once customers are loyal, Crumb & Co can raise the price gradually to increase profit.']},
+{id:'pixel',marks:9,type:'justify',topic:'fin',biz:'Pixel Play',
+ case:'Pixel Play is a games café owned by two partners. It has been profitable for three years and has 8,000 loyal followers on social media. The partners need £40,000 to open a second branch.\nOption 1: Take out a five-year bank loan at 8% interest.\nOption 2: Raise the money through crowdfunding, offering rewards such as free gaming hours.',
+ q:'Justify which option Pixel Play should choose.',
+ terms:['loan','interest','crowdfunding','cash flow','profit','risk','customer loyalty','promotion'],
+ ctx:['pixel','games','gaming','cafe','café','partners','8,000','8000','40,000','40000','branch','8%','option','followers'],
+ model:['Option 1, a bank loan, would give Pixel Play the full £40,000 straight away, and as it has been profitable for three years the bank is likely to lend to it.','However, it would have to pay 8% interest every year for five years, which means higher costs and less cash, reducing its profit.','Option 2, crowdfunding, means Pixel Play would not pay any interest, because backers are rewarded with free gaming hours instead.','As it has 8,000 loyal followers on social media, it has a good chance of reaching its target, and the campaign would also act as promotion for the new branch.','Overall, I recommend option 2, crowdfunding.','This is because Pixel Play’s loyal following makes success likely and it avoids paying interest; if the campaign doesn’t reach £40,000, a bank loan could still be used as a back-up.']},
+{id:'greenway',marks:9,type:'justify',topic:'hr',biz:'Greenway Gardens',
+ case:'Greenway Gardens is a large garden centre with 45 staff. Its assistant manager is retiring. Several long-serving staff know the business well, but none of them has managed a team before. The owner wants the new assistant manager to bring fresh ideas, as sales to younger customers are falling.\nOption 1: Internal recruitment.\nOption 2: External recruitment.',
+ q:'Justify which option Greenway Gardens should choose.',
+ terms:['internal recruitment','external recruitment','motivation','induction training','costs','experience','sales'],
+ ctx:['greenway','garden','gardens','45','assistant manager','long-serving','younger','fresh ideas','option','retiring'],
+ model:['Option 1, internal recruitment, would be cheaper and quicker, as Greenway Gardens would not need to advertise and the new manager would not need induction training.','This means a long-serving member of staff who already knows the garden centre could start straight away, and seeing a colleague promoted could motivate the other staff.','However, option 2, external recruitment, would bring in someone with management experience, which none of the current staff have.','This would lead to fresh ideas, for example on how to attract younger customers, which matters because sales to them are falling.','Overall, I recommend option 2, external recruitment.','This is because the owner’s biggest problem is falling sales to younger customers, and an experienced outside manager is more likely to fix this, even though recruiting will cost more and take longer.']},
+{id:'brew',marks:9,type:'justify',topic:'ops',biz:'Brew Bros',
+ case:'Brew Bros roasts and packs coffee beans in a small unit in Leeds. Demand has doubled since a supermarket started stocking its coffee, and orders are taking too long to pack.\nOption 1: Buy an automatic packing machine for £25,000.\nOption 2: Employ two more part-time packers, costing £22,000 a year in total.',
+ q:'Justify which option Brew Bros should choose.',
+ terms:['automation','productivity','efficiency','fixed costs','quality','part-time','demand'],
+ ctx:['brew','bros','coffee','beans','leeds','supermarket','doubled','25,000','25000','22,000','22000','machine','packers','packing','option'],
+ model:['Option 1, the packing machine, would increase productivity, as automation can pack bags much faster than people.','This means Brew Bros could keep up with the doubled demand from the supermarket, and every bag would be packed to the same quality, which supermarkets expect.','However, option 2 is more flexible, as part-time packers could be given fewer hours if the supermarket stopped stocking Brew Bros’ coffee.','But it would cost £22,000 every year, while the machine is a one-off cost of £25,000, so after just over a year the machine would be cheaper.','Overall, I recommend option 1, the packing machine.','This is because demand has doubled and the machine pays for itself in just over a year; the main risk is losing the supermarket, so it depends on how long that contract lasts.']},
+{id:'stitch',marks:12,type:'evaluate',topic:'rw',biz:'Stitch Studio',
+ case:'Stitch Studio is a sole trader run by Leah, who makes personalised hoodies for schools and sports clubs. Last year its revenue was £90,000. Leah wants to buy a £30,000 embroidery machine and take on her first two employees. She is thinking of turning Stitch Studio into a private limited company (Ltd) so she can sell shares to her brother and a friend.',
+ q:'Evaluate whether Leah should turn Stitch Studio into a private limited company.',
+ terms:['sole trader','private limited company','limited liability','unlimited liability','shareholders','share capital','profit','risk'],
+ ctx:['stitch','studio','leah','hoodie','hoodies','school','schools','clubs','90,000','90000','30,000','30000','embroidery','machine','brother','friend','employees'],
+ model:['One advantage of becoming a private limited company is that Leah would have limited liability.','This means that if Stitch Studio fails after buying the £30,000 machine and hiring staff, Leah would only lose the money she invested, not her personal possessions such as her house, which reduces her personal risk.','However, by selling shares to her brother and a friend, Leah would lose some control of the business, because shareholders have a say in decisions.','They would also be entitled to a share of the profit, which means Leah would keep less of the profit she currently gets as a sole trader, and setting up a company brings extra costs and paperwork.','Overall, I think Leah should turn Stitch Studio into a private limited company, because the business is growing and taking on bigger risks with the machine and two employees.','However, it depends on how much of the business she sells; if Leah keeps more than half of the shares, she can stay in control while gaining limited liability and the share capital she needs.']},
+{id:'freshfields',marks:12,type:'evaluate',topic:'inf',biz:'Fresh Fields',
+ case:'Fresh Fields is a farm shop in rural Devon selling meat, vegetables and cheese from local farms. Most of its customers live within 10 miles. The owners are thinking of setting up a website to sell their products online and deliver them across the UK. The website would cost £12,000 to set up, plus the cost of each delivery.',
+ q:'Evaluate whether Fresh Fields should start selling online.',
+ terms:['e-commerce','revenue','target market','distribution channel','costs','competition','brand','profit'],
+ ctx:['fresh','fields','farm','devon','rural','meat','cheese','vegetables','local','10 miles','ten miles','12,000','12000','website','delivery','deliver','uk'],
+ model:['One advantage of e-commerce is that Fresh Fields could sell to customers across the UK, not just people living within 10 miles.','This means its market would be much bigger, which leads to higher revenue and could help it grow beyond its rural Devon location.','However, setting up the website would cost £12,000, and there would be a delivery cost for every order.','Fresh Fields sells fresh meat and cheese, which need chilled packaging and fast delivery, so the cost of each order would be high, and if products arrived damaged its brand reputation could suffer.','Overall, I think Fresh Fields should start selling online, because extra revenue from customers across the UK is likely to cover the £12,000 cost over time.','However, it depends on whether customers will pay for delivery; if Fresh Fields charges enough to cover chilled packaging, selling online should increase its profit.']},
+{id:'northline',marks:12,type:'evaluate',topic:'inf',biz:'Northline Furniture',
+ case:'Northline Furniture is a UK retailer that imports most of its sofas and tables from a manufacturer in Italy, paying in euros. Recently the pound has fallen in value against the euro. Northline’s managers are thinking of switching to a UK furniture maker, whose prices are 10% higher than Northline was paying before the pound fell.',
+ q:'Evaluate whether Northline Furniture should switch to a UK supplier.',
+ terms:['exchange rate','imports','costs','supplier','profit','price','quality','logistics'],
+ ctx:['northline','furniture','sofa','sofas','tables','italy','italian','euro','euros','pound','10%','uk maker','retailer'],
+ model:['One reason to switch to a UK supplier is that Northline would no longer be affected by changes in the exchange rate.','As the pound has fallen against the euro, Northline’s imports from Italy now cost more, which means its costs have risen and its profit on each sofa has fallen.','However, the UK maker’s prices are 10% higher than Northline paid before the pound fell, so switching may not save money.','Also, Northline’s customers may value the quality and design of Italian furniture, so changing supplier could lead to lower sales if customers don’t like the new products.','Overall, I don’t think Northline should switch yet, because exchange rates go up and down, and the pound could recover and make Italian imports cheaper again.','However, it depends on how long the pound stays weak; if it stays low for a long time, the UK supplier may work out cheaper, and shorter deliveries would also help Northline’s logistics.']},
+{id:'snack',marks:12,type:'evaluate',topic:'inf',biz:'Snack Shack',
+ case:'Snack Shack is a chain of 20 food kiosks at train stations. All of its food is sold in plastic packaging. Many customers have complained about plastic waste on social media. Switching to recyclable card packaging would increase Snack Shack’s variable costs by 15%.',
+ q:'Evaluate whether Snack Shack should switch to recyclable packaging.',
+ terms:['sustainability','ethics','variable costs','profit','price','brand','customer loyalty','competitors'],
+ ctx:['snack','shack','kiosk','kiosks','train','station','stations','plastic','card','recyclable','packaging','complain','complained','complaints','15%','20'],
+ model:['One advantage of switching to recyclable packaging is that Snack Shack would be acting more ethically and sustainably.','This means customers who have complained on social media are likely to see the brand more positively, which leads to greater customer loyalty and could attract new customers who care about the environment.','However, the card packaging would increase Snack Shack’s variable costs by 15%.','This means that unless it raises its prices, its profit on each item would fall, and if it does raise prices, busy customers at train stations may buy from cheaper competitors instead.','Overall, I think Snack Shack should switch to recyclable packaging, because the complaints on social media show that plastic is already damaging its brand.','However, it depends on whether customers will pay a little more; if Snack Shack explains the change and raises prices by only a few pence, the benefit to its brand is likely to outweigh the extra cost.']}
+];
+const QTYPE={analyse:'Analyse',justify:'Justify',evaluate:'Evaluate'};
+const CHECKLIST={
+  6:['Made a clear point using business knowledge','Built a chain of at least two linked steps (because… this means… as a result…)','Used details from the case study, not just general points'],
+  9:['Explained a point for each option, using the case study','Developed each point with “this means… which leads to…”','Made a clear decision','Explained why your choice is better than the other option'],
+  12:['Gave a developed argument for','Gave a developed argument against','Linked both arguments to the case study','Gave a clear judgement that answers the question','Said what your judgement depends on']
+};
+
+/* ---------- Rewards config ---------- */
+// ranks are earned by points: 1 per term mastered + 5 per long-answer question completed
+const TOTALPTS=WORDS.length+5*QS.length;
+const RANKS=[[0,'Intern','Level 1'],[15,'Trainee','Level 2'],[35,'Team leader','Level 3'],[60,'Manager','Level 4'],[90,'Director','Level 5'],[125,'Managing director','Level 6'],[165,'CEO','Level 7'],[TOTALPTS,'Tycoon','Top level']];
+const MILESTONE=25; // every 25 points: bonus coins + a free crate
+// real rewards: roughly 65 coins are earned per minute of play, so 1000 ≈ 15 minutes of revision
+const DEF_ITEMS=[{n:'30 minutes extra screen time',c:1000},{n:'Pick the film for family night',c:1500},{n:'Skip one chore',c:2000},{n:'Choose dinner one night',c:2500},{n:'£5 treat',c:4000}];
+const SETS=[['all','All topics'],['rw','Real world'],['inf','Influences'],['ops','Operations'],['hr','People (HR)'],['mkt','Marketing'],['fin','Finance'],['tricky','My tricky terms']];
+const LENS=[10,20,30];
+
+/* ---------- State ---------- */
+const KEY='businessArena.v1';
+let S={xp:0,coins:0,box:{},seen:{},qdone:{},days:[],dayStreak:0,lastDay:'',items:DEF_ITEMS,claims:[],set:'all',len:10,own:{'char:cat':1},eq:{},rounds:0,crates:1,milestone:0};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S={...S,...s}}catch(e){}
+S.own={'char:cat':1,...(S.own||{})};
+S.qdone=S.qdone||{};S.eq={char:'cat',head:'',face:'',body:'',pet:'',...(S.eq||{})};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+/* ---------- Answer matching ---------- */
+const NUMS={'0':'zero','1':'one','2':'two','3':'three','4':'four','5':'five','6':'six','7':'seven','8':'eight','9':'nine','10':'ten','20':'twenty','100':'hundred','1000':'thousand'};
+// words speech recognition often swaps for one another -> one spelling
+const SOUNDS=[[/\btwenty\b/g,'to use'],[/\b(two|too)\b/g,'to'],[/\bfour\b/g,'for'],[/\bwon\b/g,'one'],[/\bate\b/g,'eight'],[/\bright\b/g,'write'],[/\broam\b/g,'rome'],[/\brode\b/g,'road'],[/\bpiece\b/g,'peace'],[/\bwore\b/g,'war'],[/\bwhether\b/g,'weather'],[/\bhole\b/g,'whole'],[/\bknight\b/g,'night'],[/\bflea\b/g,'flee'],[/\bwould\b/g,'wood'],[/\bdeer\b/g,'dear'],[/\b(prays|preys)\b/g,'praise'],[/\bherd\b/g,'heard'],[/\bthrough\b/g,'through'],[/\bthrew\b/g,'through'],[/\bmeat\b/g,'meet'],[/\bseller\b/g,'cellar']];
+function norm(x){
+  let s=x.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\d+/g,d=>' '+(NUMS[d]||d)+' ');
+  for(const [re,to] of SOUNDS)s=s.replace(re,to);
+  s=s.replace(/\s+/g,' ').trim();
+  const t=s.replace(/\b(to|be|the|a|an|i think|it means|um|er|erm|is|its)\b/g,' ').replace(/\s+/g,' ').trim();
+  return ' '+(t||s)+' ';
+}
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){let c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function isRight(w,said){
+  const s=norm(said);if(s.trim()==='')return false;
+  for(const m of w.m){const t=norm(m).trim();if(!t)continue;
+    if(s.includes(' '+t+' '))return true;
+    const tol=t.length>7?2:t.length>4?1:0;
+    if(lev(s.trim(),t)<=tol)return true;
+    const sw=s.trim().split(' '),tn=t.split(' ').length;
+    for(let i=0;i+tn<=sw.length;i++)if(lev(sw.slice(i,i+tn).join(' '),t)<=tol)return true;}
+  return false;
+}
+
+/* ---------- Picking words ---------- */
+const SMALL=['adv','prep','conj','pron','num','part'];
+function pool(){
+  if(S.set==='tricky'){const t=WORDS.filter(w=>(S.seen[w.id]||0)>0&&(S.box[w.id]||0)<2);return t.length>=5?t:WORDS}
+  if(S.set==='small')return WORDS.filter(w=>SMALL.includes(w.p));
+  if(S.set==='all')return WORDS;return WORDS.filter(w=>w.p===S.set);
+}
+function pick(n){
+  const p=pool().map(w=>({w,k:Math.random()*(1/(1+(S.box[w.id]||0)*1.5))*((S.seen[w.id]?1:0.8))}));
+  p.sort((a,b)=>b.k-a.k);return p.slice(0,Math.min(n,p.length)).map(x=>x.w);
+}
+
+/* ---------- Browser ---------- */
+const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const SAFARI=/Safari/.test(UA)&&!/Chrome|Chromium|CriOS|Edg|OPR|FxiOS/.test(UA);
+const BN=SAFARI?'Safari':/Edg/.test(UA)?'Edge':'Chrome';
+const MICFIX=SAFARI?(IOS?'On iPhone/iPad: tap “aA” in the address bar → Website Settings → Microphone → Allow, then reload.':'In Safari: Safari menu → Settings for this website → Microphone → Allow, then reload.'):'Click the icon at the left of the address bar, allow the microphone, then reload.';
+const MICPICK=SAFARI?(IOS?'Check no headphones or other app are using the mic.':'Check the right microphone is chosen in System Settings → Sound → Input.'):'Check '+BN+' is using the right microphone: '+(BN==='Edge'?'edge':'chrome')+'://settings/content/microphone';
+/* ---------- Voice choice ---------- */
+let dictNS=null;
+const curVoice=()=>'chrome';
+function drawVoice(){
+  const SRok=!!(window.SpeechRecognition||window.webkitSpeechRecognition),opts=[];
+  if(SRok)opts.push(['chrome',BN+' voice']);if(dictNS)opts.push(['claude','Claude voice']);
+  const v=curVoice();
+  $('optVoice').innerHTML=opts.length?opts.map(([k,l])=>`<button type="button" data-v="${k}" aria-pressed="${v===k}">${l}</button>`).join(''):'<span class="note">Voice isn’t available in this browser – type answers instead.</span>';
+  $('voiceHint').textContent=v==='chrome'?(SAFARI?'Safari voice uses Apple’s free speech recognition (the same as Siri dictation).':BN+' voice uses the free speech recognition built into '+BN+'.'):'Claude voice uses Claude’s speech-to-text (the same as dictation in Claude chat).';
+}
+$('optVoice').onclick=e=>{const v=e.target.dataset.v;if(!v)return;S.voice=v;save();applyVoice();drawVoice()};
+function applyVoice(){if(typeof setDict==='function')setDict(curVoice()==='claude'?dictNS:null)}
+
+/* ---------- Header / start ---------- */
+const termsMastered=()=>WORDS.filter(w=>(S.box[w.id]||0)>=3).length;
+const mastered=()=>termsMastered()+5*QS.filter(q=>S.qdone&&S.qdone[q.id]).length;
+function rankOf(n){let i=0;RANKS.forEach((r,j)=>{if(n>=r[0])i=j});return i}
+function drawHead(){
+  const n=mastered(),i=rankOf(n),r=RANKS[i],nx=RANKS[i+1];
+  $('sRank').textContent=r[1];$('sRankNext').textContent=nx?r[2]+' · '+(nx[0]-n)+' points to '+nx[1]:r[2]+' · top rank!';
+  $('sRankBar').style.width=nx?((n-r[0])/(nx[0]-r[0])*100)+'%':'100%';
+  $('sCoins').textContent=S.coins;$('sDay').textContent=S.dayStreak;
+}
+function drawStart(){
+  $('optSet').innerHTML=SETS.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${S.set===k}">${l}</button>`).join('');
+  $('optLen').innerHTML=LENS.map(n=>`<button type="button" data-n="${n}" aria-pressed="${S.len===n}">${n} terms</button>`).join('');
+  drawVoice();drawAvatars();
+  const groups=[['All terms',WORDS],...SETS.slice(1,7).map(([k,l])=>[l,WORDS.filter(w=>w.p===k)])];
+  $('mastery').innerHTML=groups.map(([l,g])=>{const m=g.filter(w=>(S.box[w.id]||0)>=3).length;return`<div class="mrow"><span>${l}</span><div class="mbar"><i style="width:${m/g.length*100}%"></i></div><span>${m}/${g.length}</span></div>`}).join('')+`<div class="mrow"><span>Long answers</span><div class="mbar"><i style="width:${progressQ()/QS.length*100}%;background:var(--pink)"></i></div><span>${progressQ()}/${QS.length}</span></div>`;
+}
+$('optSet').onclick=e=>{const k=e.target.dataset.k;if(k){S.set=k;save();drawStart()}};
+$('optLen').onclick=e=>{const n=+e.target.dataset.n;if(n){S.len=n;save();drawStart()}};
+function show(v){['vStart','vPlay','vEnd','vShop','vWords','vList','vChain'].forEach(x=>$(x).classList.toggle('hidden',x!==v))}
+
+/* ---------- Round ---------- */
+let R=null;
+function startRound(){R={q:pick(S.len),i:0,score:0,coins:0,right:0,streak:0,best:0,missed:[],done:false};show('vPlay');drawPlayChars('happy');ask()}
+function ask(){
+  const w=R.q[R.i];R.done=false;
+  $('qNum').textContent=(R.i+1)+' / '+R.q.length;$('qProg').style.width=(R.i/R.q.length*100)+'%';
+  $('qWord').textContent=w.la;$('qPos').textContent=(POSN[w.p]||'')+' · say the business term';
+  $('heard').textContent='';$('fb').textContent='';$('fb').className='feedback';$('typeIn').value='';
+  if(SAFARI&&srLive){srPrefix=srFull;accepting=true;gotWords=false;$('heard').textContent='Listening…'}
+  $('qScore').textContent=R.score+' pts';$('qStreak').innerHTML=R.streak>=2?`<span class="streak">${R.streak} in a row!</span>`:'';
+}
+function pop(t){const d=document.createElement('div');d.className='pop';d.textContent=t;$('vPlay').appendChild(d);setTimeout(()=>d.remove(),1000)}
+let nextT=0,undo=null;
+function answer(said,giveUp,force){
+  if(R.done)return;const w=R.q[R.i];const ok=force||(!giveUp&&isRight(w,said));
+  if(!ok&&!giveUp){$('fb').className='feedback bad';$('fb').innerHTML=`Not quite${said?` – I heard “${esc(said)}”`:''}. Try again!<small>Or tap “I don’t know”.</small>${said?'<button type="button" class="ghost" id="ovBtn" style="margin:10px auto 0;display:block">I said it right – count it</button>':''}`;R.tries=(R.tries||0)+1;drawPlayChars('shock');if(R.tries<2){abortMic();if(SAFARI&&srLive){srPrefix=srFull;accepting=true}return}}
+  R.done=true;abortMic();S.seen[w.id]=(S.seen[w.id]||0)+1;
+  if(ok){
+    R.streak++;R.best=Math.max(R.best,R.streak);R.right++;
+    const first=!R.tries||force;const was=(S.box[w.id]||0)>=3;const bonus=Math.min(R.streak-1,5)*2;const pts=(was?3:first?10:5)+bonus;
+    R.score+=pts;R.coins+=pts;S.xp+=pts;S.coins+=pts;S.box[w.id]=Math.min((S.box[w.id]||0)+(first?1:0),5);
+    $('fb').className='feedback ok';$('fb').innerHTML=`${['Spot on!','Nailed it!','Correct!','Excellent!','Great!'][Math.floor(Math.random()*5)]} ${esc(w.show)}<small>+${pts} coins${bonus?` (streak bonus +${bonus})`:''}</small>`;
+    pop('+'+pts);drawPlayChars('yay');
+  }else{
+    undo={streak:R.streak,box:S.box[w.id]||0,seen:S.seen[w.id]-1};
+    R.streak=0;S.box[w.id]=0;R.missed.push(w);
+    $('fb').className='feedback bad';$('fb').innerHTML=`The answer is: ${esc(w.show)}<small>This one will come back soon.</small>${said&&!giveUp?'<button type="button" class="ghost" id="ovBtn" style="margin:10px auto 0;display:block">I said it right – count it</button>':''}`;
+  }
+  R.tries=0;save();drawHead();
+  clearTimeout(nextT);nextT=setTimeout(next,ok?1300:(said&&!giveUp?4500:2600));
+}
+function next(){R.i++;if(R.i>=R.q.length)endRound();else ask()}
+function endRound(){
+  // daily streak + round bonus
+  const t=today();let extra=0;
+  if(S.lastDay!==t){const y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');S.dayStreak=S.lastDay===ys?S.dayStreak+1:1;S.lastDay=t;extra=10*Math.min(S.dayStreak,7)}
+  const perfect=R.right===R.q.length;if(perfect)extra+=25;
+  S.rounds=(S.rounds||0)+1;const gotCrate=S.rounds%3===0;if(gotCrate)S.crates=(S.crates||0)+1;
+  const before=S.rankSeen||0;
+  const n=mastered();let ms=0;while((S.milestone||0)+MILESTONE<=n){S.milestone=(S.milestone||0)+MILESTONE;ms++}
+  if(n>=TOTALPTS&&!S.allDone){S.allDone=1;extra+=2000}
+  if(ms){extra+=250*ms;S.crates=(S.crates||0)+ms}
+  S.coins+=extra;S.xp+=extra;R.coins+=extra;
+  killMic();save();drawHead();show('vEnd');
+  $('eRight').textContent=R.right+'/'+R.q.length;$('eCoins').textContent=R.coins;$('eBest').textContent=R.best;
+  const pct=R.right/R.q.length;
+  $('eTitle').textContent=perfect?'Perfect round!':pct>=.8?'Brilliant work!':pct>=.5?'Good work!':'Keep practising!';
+  $('eSub').textContent=[extra?`Bonus: +${extra} coins${perfect?' (perfect round +25)':''}${S.dayStreak?` · daily streak day ${S.dayStreak}`:''}.`:'',''].join('');
+  $('eCrate').classList.toggle('hidden',!gotCrate);if(gotCrate)$('eCrateArt').innerHTML=crateSVG(false);
+  $('eNext').textContent=gotCrate?'':`${3-S.rounds%3} more round${3-S.rounds%3>1?'s':''} until your next mystery crate.`;
+  drawAvatars();
+  $('eMissLbl').classList.toggle('hidden',!R.missed.length);
+  $('eMissed').innerHTML=R.missed.map(w=>`<li><b>${esc(w.term)}</b><span>${esc(w.la)}</span></li>`).join('');
+  const after=rankOf(n);
+  if(ms)$('eSub').textContent+=` Milestone: ${S.milestone} points – +${250*ms} coins and ${ms>1?ms+' free crates':'a free crate'}!`;
+  if(after>before){S.rankSeen=after;save();dialog('Promotion!',`You have ${n} points and have been promoted to ${RANKS[after][1]}!${after===RANKS.length-1?' Every term and every question – amazing!':''}`,'',avatarSVG(S.eq,'yay'))}
+}
+
+/* ---------- Volume meter ---------- */
+let mStream=null,mCtx=null,mRaf=0,mLoud=0,mStart=0,mWarned=false,mOff=false;
+function startMeter(){
+  if(SAFARI||mOff||mStream||!navigator.mediaDevices?.getUserMedia)return;
+  mLoud=0;mWarned=false;mStart=performance.now();
+  let ctx;try{ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(st=>{
+    if(!listening){st.getTracks().forEach(t=>t.stop());ctx.close();return}
+    mStream=st;mCtx=ctx;const an=ctx.createAnalyser();an.fftSize=512;ctx.createMediaStreamSource(st).connect(an);
+    const buf=new Uint8Array(an.fftSize);document.querySelectorAll('.meter').forEach(m=>m.classList.add('on'));
+    const tick=()=>{an.getByteTimeDomainData(buf);let sum=0;for(const v of buf){const x=(v-128)/128;sum+=x*x}
+      const lvl=Math.min(100,Math.round(Math.sqrt(sum/buf.length)*400));
+      document.querySelectorAll('.meter').forEach(m=>{m.firstElementChild.style.width=lvl+'%';m.setAttribute('aria-valuenow',lvl)});
+      if(lvl>8)mLoud=performance.now();
+      if(!mWarned&&!mLoud&&performance.now()-mStart>3500){mWarned=true;note('The volume bar isn’t moving, so no sound is reaching the game. '+MICPICK)}
+      mRaf=requestAnimationFrame(tick)};
+    tick();
+  }).catch(e=>{try{ctx.close()}catch(_){}if(e&&(e.name==='NotAllowedError'||e.name==='NotFoundError'))mOff=e.name==='NotFoundError'})
+}
+function stopMeter(){cancelAnimationFrame(mRaf);if(mStream)mStream.getTracks().forEach(t=>t.stop());mStream=null;if(mCtx)mCtx.close().catch(()=>{});mCtx=null;document.querySelectorAll('.meter').forEach(m=>{m.classList.remove('on');m.firstElementChild.style.width='0'})}
+/* ---------- Voice ---------- */
+let dict=null,rec=null,listening=false,mode='',accepting=false,lastPartial='',quiet=null,gotWords=false,watchdog=null;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function setDict(d){dict=d}
+const note=t=>{document.querySelectorAll('.micnote').forEach(n=>n.textContent=t)};
+const eng=()=>mode==='d'?'Claude voice':mode==='s'?BN+' voice':'';
+function setMic(on){listening=on;if(!on)stopMeter();document.querySelectorAll('.mic').forEach(b=>{b.classList.toggle('on',on);b.setAttribute('aria-label',on?'Stop listening':'Answer by voice')});if(!on&&$('heard').textContent==='Listening…')$('heard').textContent=''}
+function clearTimers(){clearTimeout(quiet);clearTimeout(watchdog)}
+function stopMic(){clearTimers();srLive=false;try{if(mode==='d'&&dict&&dict.active())dict.stop().catch(()=>{});if(mode==='s'&&rec)rec.stop()}catch(e){}setMic(false)}
+function abortMic(){accepting=false;clearTimers();srPending=false;if(SAFARI&&srLive)return;try{if(mode==='d'&&dict&&dict.active())dict.stop().catch(()=>{});if(mode==='s'&&rec){if(SAFARI)rec.stop();else rec.abort()}}catch(e){}setMic(false)}
+function heard(t,final){
+  t=(t||'').trim();if(!R||R.done||!accepting||!t)return;
+  gotWords=true;clearTimeout(watchdog);note('');
+  $('heard').textContent='“'+t+'”';const w=R.q[R.i];
+  if(isRight(w,t)){accepting=false;answer(t);return}
+  clearTimeout(quiet);
+  if(final){accepting=false;answer(t);return}
+  quiet=setTimeout(()=>{if(accepting&&!R.done){accepting=false;answer(t)}},1800);
+}
+function startWatchdog(){gotWords=false;clearTimeout(watchdog);watchdog=setTimeout(()=>{if(listening&&!gotWords)note(eng()+' is on but hasn’t heard any words yet. If the volume bar moves when you talk, tap the mic to stop'+(mode==='d'&&SR?' – the next tap will try '+BN+' voice instead.':'.'));if(mode==='d')triedD=true},6000)}
+let triedD=false;
+const MSG={'not-allowed':'The microphone is blocked. '+MICFIX,'service-not-allowed':SAFARI?'Safari voice needs Siri or Dictation switched on: '+(IOS?'Settings → Siri':'System Settings → Keyboard → Dictation')+', then reload.':'Speech recognition is blocked here. '+MICFIX,'audio-capture':'No microphone was found. '+MICPICK,'network':BN+' voice couldn’t reach its speech service – check you’re online.','no-speech':'I didn’t hear anything – tap the mic and speak a little louder.',not_granted:'Microphone access was declined. '+MICFIX,dismissed:'The microphone prompt was closed – tap the mic again and choose Allow.',unavailable:'Claude voice isn’t available here.',rate_limited:'Voice is busy – try again in a moment.',upstream_error:'The voice service had a problem – tap the mic to try again.'};
+// Safari only lets a page start listening once per load, so there it runs ONE continuous session
+// for the whole round and each question just takes the words spoken since it appeared.
+let srBusy=false,srPending=false,srLive=false,srFull='',srPrefix='';
+function wireSR(r){
+  r.lang='en-GB';r.interimResults=true;r.maxAlternatives=5;r.continuous=SAFARI||chainOn();
+  r.onstart=()=>{srBusy=true};
+  r.onresult=e=>{if(mode!=='s')return;if(chainOn()){chainResult(e);return}
+    const last=e.results[e.results.length-1];
+    if(SAFARI){
+      srFull=[...e.results].map(x=>x[0].transcript).join(' ').replace(/\s+/g,' ').trim();
+      if(!accepting)return;
+      let txt=srFull.startsWith(srPrefix)?srFull.slice(srPrefix.length):srFull.split(' ').slice(srPrefix?srPrefix.split(' ').length:0).join(' ');
+      const hit=R&&[...last].map(a=>a.transcript).find(a=>isRight(R.q[R.i],a));
+      heard(hit||txt,!!hit||last.isFinal);return}
+    const alts=[...last].map(a=>a.transcript);const hit=R&&alts.find(a=>isRight(R.q[R.i],a));heard(hit||alts[0],!!hit||last.isFinal)};
+  r.onerror=e=>{if(e.error==='aborted')return;if(SAFARI&&e.error==='no-speech')return;setMic(false);clearTimers();srPending=false;note(MSG[e.error]||(BN+' voice problem: '+e.error+'. Type your answer instead.'))};
+  r.onend=()=>{srBusy=false;clearTimeout(watchdog);
+    if(SAFARI&&srLive){srLive=false;setMic(false);if(R&&!$('vPlay').classList.contains('hidden'))note('Voice switched itself off – tap the mic to turn it back on, or type your answers.');return}
+    if(chainOn()&&listening)note('The mic switched off – tap it again to carry on.');setMic(false)};
+  return r;
+}
+function beginSR(){
+  mode='s';accepting=true;
+  if(SAFARI){srFull='';srPrefix='';srLive=true}
+  try{rec.start();setMic(true);startMeter();$('heard').textContent='Listening…';startWatchdog();if(chainOn())note('Listening – say this step. The mic stays on between steps; tap it to switch off.');else if(SAFARI)note('Safari voice stays on for the whole round – just say each answer. Tap the mic to switch it off.')}
+  catch(e){srLive=false;setMic(false);note(BN+' voice couldn’t start – reload the page and tap the mic again.')}
+}
+function startSR(){
+  if(!SR){note('Voice input isn’t available in this browser – use Chrome, Edge or Safari, or type your answers.');return}
+  if(SAFARI&&srBusy){try{rec.stop()}catch(_){}}
+  try{rec=wireSR(new SR())}catch(e){note(BN+' voice couldn’t start ('+(e.message||e)+'). Type your answers for now.');return}
+  beginSR();
+}
+function killMic(){srLive=false;abortMic()}
+$('micBtn').onclick=()=>{
+  if(listening){
+    // finishing: keep accepting so the last words still count
+    const was=mode,noWords=!gotWords;stopMic();
+    if(was==='d'&&noWords&&SR){dict=null;S.voice='chrome';save();drawVoice();note('Switched to '+BN+' voice – tap the mic and try again.')}
+    return}
+  note('');lastPartial='';
+  if(dict){mode='d';accepting=true;setMic(true);startMeter();$('heard').textContent='Listening…';startWatchdog();
+    let p;try{p=dict.start()}catch(e){p=Promise.reject(e)}
+    Promise.resolve(p).catch(e=>{setMic(false);clearTimers();const r=e?.code||e?.message||String(e);
+      if(r==='stopped')return;
+      if(r==='not_granted'||r==='dismissed'){note(MSG[r]);return}
+      if(SR){dict=null;S.voice='chrome';save();drawVoice();note((MSG[r]||'Claude voice failed ('+r+').')+' Switched to '+BN+' voice – tap the mic again.')}else note(MSG[r]||'Voice failed ('+r+').')});
+    return}
+  startSR();
+};
+(async()=>{try{const d=null;if(d){dictNS=d;applyVoice();drawVoice();
+  d.onPartial(({text})=>{if(mode==='d'){lastPartial=text||lastPartial;heard(text,false)}});
+  d.onFinal(({text})=>{if(mode==='d')heard(text,true)});
+  d.onState(({state,reason})=>{if(mode!=='d')return;setMic(state==='starting'||state==='listening');
+    if(state==='idle'){clearTimeout(watchdog);if(accepting&&lastPartial&&R&&!R.done)heard(lastPartial,true);accepting=false;
+      if(reason&&!/stopped|hidden/.test(reason))note(MSG[reason]||('Voice stopped ('+reason+').'))}});}}catch(e){}})();
+
+/* ---------- Type / skip ---------- */
+$('typeForm').addEventListener('submit',e=>{e.preventDefault();const v=$('typeIn').value.trim();if(v)answer(v)});
+$('skipBtn').onclick=()=>answer('',true);
+$('fb').addEventListener('click',e=>{if(e.target.id!=='ovBtn'||!R)return;
+  const w=R.q[R.i];
+  if(R.done&&undo){clearTimeout(nextT);R.missed.pop();R.streak=undo.streak;S.box[w.id]=undo.box;S.seen[w.id]=undo.seen;R.done=false;R.tries=1;undo=null}
+  if(!R.done)answer('',false,true)});
+document.addEventListener('keydown',e=>{if(e.key===' '&&!$('vPlay').classList.contains('hidden')&&document.activeElement!==$('typeIn')){e.preventDefault();$('micBtn').click()}});
+
+/* ---------- Avatars, outfits & pets (cartoon SVG) ---------- */
+const CHARS={
+  cat:{n:'Cat',c:0,col:'#f7c08a',dk:'#e39a5c'},
+  owl:{n:'Owl',c:600,col:'#cdb08f',dk:'#9f7d60'},
+  fox:{n:'Fox',c:800,col:'#f7a06a',dk:'#d9733a'},
+  girl:{n:'Roman girl',c:1000,col:'#f6d5b8',dk:'#7a4a2b'},
+  bunny:{n:'Moon bunny',rare:1,col:'#f7f3fb',dk:'#f4b4c8'}
+};
+const GEAR={
+  bow:{n:'Pink bow',slot:'head',c:300},
+  laurel:{n:'Laurel wreath',slot:'head',c:400},
+  flowers:{n:'Flower crown',slot:'head',c:600},
+  helmet:{n:'Gladiator helmet',slot:'head',c:900},
+  crown:{n:'Golden crown',slot:'head',c:1600},
+  goldlaurel:{n:'Golden laurel',slot:'head',rare:1},
+  shades:{n:'Sunglasses',slot:'face',c:500},
+  hearts:{n:'Heart glasses',slot:'face',rare:1},
+  toga:{n:'Toga',slot:'body',c:350},
+  purple:{n:'Emperor’s toga',slot:'body',c:1200},
+  pearls:{n:'Pearl necklace',slot:'body',rare:1}
+};
+const PETS={
+  chicken:{n:'Roman chicken',c:500},
+  hedgehog:{n:'Hedgehog',c:600},
+  tortoise:{n:'Tortoise',c:700},
+  goose:{n:'Golden goose',rare:1}
+};
+const OL='#2c3b37';
+function eyes(mood){
+  if(mood==='yay')return `<path d="M42 58 Q48 50 54 58 M66 58 Q72 50 78 58" stroke="${OL}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+  const r=mood==='shock'?7:5.5;
+  return `<circle cx="48" cy="57" r="${r}" fill="${OL}"/><circle cx="72" cy="57" r="${r}" fill="${OL}"/><circle cx="50" cy="55" r="2" fill="#fff"/><circle cx="74" cy="55" r="2" fill="#fff"/>`;
+}
+function mouth(mood){
+  if(mood==='yay')return `<path d="M51 69 Q60 83 69 69Z" fill="#d9607f" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  if(mood==='shock')return `<ellipse cx="60" cy="74" rx="4.5" ry="5.5" fill="${OL}"/>`;
+  return `<path d="M53 70 Q60 77 67 70" stroke="${OL}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+}
+function wreath(col){let s='';for(let a=200;a<=340;a+=14){const r=a*Math.PI/180,x=60+33*Math.cos(r),y=58+33*Math.sin(r),rot=a+90;s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="7" ry="3.6" fill="${col}" stroke="${OL}" stroke-width="1.5" transform="rotate(${rot} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}return s}
+function avatarSVG(e,mood){
+  e=e||{};mood=mood||'happy';
+  const ch=CHARS[e.char]||CHARS.cat,c=ch.col,d=ch.dk,k=e.char in CHARS?e.char:'cat';let s='';
+  // body
+  const bcol=e.body==='toga'?'#ffffff':e.body==='purple'?'#c7aee6':'#bfe0f5';
+  s+=`<path d="M22 122 C22 94 40 86 60 86 C80 86 98 94 98 122Z" fill="${bcol}" stroke="${OL}" stroke-width="3"/>`;
+  if(e.body==='toga')s+=`<path d="M42 90 L80 121" stroke="#f5a3b8" stroke-width="9" stroke-linecap="round"/>`;
+  if(e.body==='purple')s+=`<path d="M42 90 L80 121" stroke="#f2c94c" stroke-width="9" stroke-linecap="round"/>`;
+  if(e.body==='pearls'){for(let i=-4;i<=4;i++)s+=`<circle cx="${60+i*6}" cy="${90+i*i*0.55}" r="3.2" fill="#fff" stroke="${OL}" stroke-width="1.3"/>`}
+  // behind head
+  if(k==='cat')s+=`<path d="M31 46 L35 14 L56 33Z M89 46 L85 14 L64 33Z" fill="${c}" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/><path d="M37 36 L38 22 L48 31Z M83 36 L82 22 L72 31Z" fill="#f7a8bd"/>`;
+  if(k==='owl')s+=`<path d="M33 40 L27 14 L50 30Z M87 40 L93 14 L70 30Z" fill="${d}" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>`;
+  if(k==='fox')s+=`<path d="M30 48 L28 10 L56 32Z M90 48 L92 10 L64 32Z" fill="${c}" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/><path d="M35 38 L34 20 L48 32Z M85 38 L86 20 L72 32Z" fill="#fff"/>`;
+  if(k==='girl')s+=`<circle cx="60" cy="18" r="13" fill="${d}" stroke="${OL}" stroke-width="3"/><circle cx="60" cy="58" r="36" fill="${d}" stroke="${OL}" stroke-width="3"/>`;
+  if(k==='bunny')s+=`<ellipse cx="45" cy="16" rx="9" ry="25" fill="${c}" stroke="${OL}" stroke-width="3"/><ellipse cx="75" cy="16" rx="9" ry="25" fill="${c}" stroke="${OL}" stroke-width="3"/><ellipse cx="45" cy="18" rx="4" ry="17" fill="${d}"/><ellipse cx="75" cy="18" rx="4" ry="17" fill="${d}"/>`;
+  // head
+  s+=`<circle cx="60" cy="58" r="32" fill="${c}" stroke="${OL}" stroke-width="3"/>`;
+  if(k==='cat')s+=`<path d="M54 30 L55 38 M60 28 L60 37 M66 30 L65 38" stroke="${d}" stroke-width="3" stroke-linecap="round"/>`;
+  if(k==='owl')s+=`<circle cx="48" cy="57" r="12" fill="#fff4e3" stroke="${OL}" stroke-width="2"/><circle cx="72" cy="57" r="12" fill="#fff4e3" stroke="${OL}" stroke-width="2"/>`;
+  if(k==='fox')s+=`<path d="M36 64 Q60 96 84 64 Q60 74 36 64Z" fill="#fff"/>`;
+  if(k==='girl')s+=`<path d="M28 52 Q36 24 60 26 Q84 24 92 52 Q78 36 60 40 Q42 36 28 52Z" fill="${d}"/>`;
+  s+=eyes(mood);
+  s+=`<circle cx="39" cy="68" r="5" fill="#f7a8bd" opacity=".75"/><circle cx="81" cy="68" r="5" fill="#f7a8bd" opacity=".75"/>`;
+  if(k==='owl')s+=`<path d="M55 64 L65 64 L60 73Z" fill="#f2b04c" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>`;
+  else{
+    if(k==='cat'||k==='bunny')s+=`<path d="M57 64 L63 64 L60 67Z" fill="#e88aa3" stroke="${OL}" stroke-width="1.5" stroke-linejoin="round"/>`;
+    if(k==='fox')s+=`<ellipse cx="60" cy="65" rx="3.5" ry="2.6" fill="${OL}"/>`;
+    s+=mouth(mood);
+  }
+  if(k==='cat')s+=`<path d="M30 64 L42 66 M30 71 L42 70 M90 64 L78 66 M90 71 L78 70" stroke="${OL}" stroke-width="1.6" stroke-linecap="round"/>`;
+  // face gear
+  if(e.face==='shades')s+=`<rect x="35" y="49" width="24" height="14" rx="6" fill="${OL}"/><rect x="61" y="49" width="24" height="14" rx="6" fill="${OL}"/><path d="M58 54 H62" stroke="${OL}" stroke-width="3"/><path d="M40 53 L46 53 M66 53 L72 53" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".6"/>`;
+  if(e.face==='hearts'){const h=(x)=>`<path d="M${x} 64 C${x-16} 54 ${x-10} 44 ${x} 51 C${x+10} 44 ${x+16} 54 ${x} 64Z" fill="#f58fab" stroke="${OL}" stroke-width="2"/>`;s+=h(48)+h(72)+`<path d="M57 54 H63" stroke="${OL}" stroke-width="2.5"/>`}
+  // head gear
+  if(e.head==='laurel')s+=wreath('#8fd19e');
+  if(e.head==='goldlaurel')s+=wreath('#f2c94c');
+  if(e.head==='flowers'){const cols=['#f7a8bd','#ffe08a','#acd2f0','#f7a8bd','#ffe08a','#acd2f0','#f7a8bd'];let i=0;for(let a=205;a<=335;a+=21.5){const r=a*Math.PI/180,x=60+33*Math.cos(r),y=58+33*Math.sin(r);s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.5" fill="${cols[i++%7]}" stroke="${OL}" stroke-width="1.5"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.2" fill="#fff"/>`}}
+  if(e.head==='bow')s+=`<path d="M80 26 L66 18 L68 36Z M80 26 L94 18 L92 36Z" fill="#f5a3b8" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="80" cy="27" r="5" fill="#f58fab" stroke="${OL}" stroke-width="2.5"/>`;
+  if(e.head==='helmet')s+=`<path d="M38 24 Q60 -10 82 24 Q60 14 38 24Z" fill="#f28b9f" stroke="${OL}" stroke-width="2.5"/><path d="M26 50 Q26 20 60 20 Q94 20 94 50 L84 50 L84 40 Q60 32 36 40 L36 50Z" fill="#cfd9e0" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>`;
+  if(e.head==='crown')s+=`<path d="M38 32 L41 10 L51 22 L60 4 L69 22 L79 10 L82 32Z" fill="#f2c94c" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/><circle cx="60" cy="24" r="3.5" fill="#f58fab"/><circle cx="47" cy="27" r="2.5" fill="#acd2f0"/><circle cx="73" cy="27" r="2.5" fill="#acd2f0"/>`;
+  return `<svg viewBox="0 -12 120 134" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${s}</svg>`;
+}
+function petStage(){return S.dayStreak>=7?3:S.dayStreak>=3?2:1}
+function petSVG(id,opts){
+  opts=opts||{};const awake=opts.awake!==false,stage=opts.stage||3;let s='';
+  const eye=(x,y)=>awake?`<circle cx="${x}" cy="${y}" r="3" fill="${OL}"/><circle cx="${x+1}" cy="${y-1}" r="1" fill="#fff"/>`:`<path d="M${x-3} ${y} Q${x} ${y+3} ${x+3} ${y}" stroke="${OL}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  if(id==='hedgehog')s=`<path d="M10 62 L8 50 L16 46 L12 36 L22 34 L22 24 L32 26 L36 16 L44 24 L52 18 L54 30 L62 30 L58 40 L54 62Z" fill="#a7795a" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="54" cy="50" rx="16" ry="13" fill="#f3d9bf" stroke="${OL}" stroke-width="2.5"/>${eye(56,46)}<circle cx="69" cy="52" r="3" fill="${OL}"/><circle cx="50" cy="54" r="3" fill="#f7a8bd" opacity=".8"/><path d="M20 64 L22 70 M40 64 L42 70" stroke="${OL}" stroke-width="3" stroke-linecap="round"/>`;
+  if(id==='chicken')s=`<circle cx="44" cy="20" r="5" fill="#f28b9f" stroke="${OL}" stroke-width="2"/><circle cx="51" cy="22" r="5" fill="#f28b9f" stroke="${OL}" stroke-width="2"/><ellipse cx="40" cy="48" rx="24" ry="20" fill="#fff" stroke="${OL}" stroke-width="2.5"/><circle cx="48" cy="32" r="13" fill="#fff" stroke="${OL}" stroke-width="2.5"/><path d="M60 31 L68 34 L60 37Z" fill="#f2b04c" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>${eye(51,29)}<path d="M26 46 Q36 58 46 46" stroke="${OL}" stroke-width="2.5" fill="#f4f4f4"/><path d="M34 68 L34 74 M46 68 L46 74" stroke="#f2b04c" stroke-width="3" stroke-linecap="round"/>`;
+  if(id==='tortoise')s=`<ellipse cx="62" cy="50" rx="9" ry="8" fill="#c7e6b0" stroke="${OL}" stroke-width="2.5"/>${eye(64,48)}<path d="M14 58 Q16 26 40 26 Q62 26 62 58Z" fill="#8fcf9f" stroke="${OL}" stroke-width="2.5"/><path d="M26 40 L34 34 L44 34 L52 40 L44 48 L34 48Z" fill="#b5e2bf" stroke="${OL}" stroke-width="2"/><path d="M18 58 L18 66 M54 58 L54 66" stroke="#c7e6b0" stroke-width="6" stroke-linecap="round"/><path d="M10 58 H66" stroke="${OL}" stroke-width="2.5"/>`;
+  if(id==='goose')s=`<ellipse cx="36" cy="52" rx="24" ry="16" fill="#f2c94c" stroke="${OL}" stroke-width="2.5"/><path d="M50 46 Q50 22 56 16" stroke="${OL}" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M50 46 Q50 22 56 16" stroke="#f2c94c" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="57" cy="16" r="8" fill="#f2c94c" stroke="${OL}" stroke-width="2.5"/><path d="M64 14 L73 17 L64 20Z" fill="#f28b5c" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>${eye(59,14)}<path d="M20 48 Q32 58 42 48" stroke="${OL}" stroke-width="2.5" fill="none"/><path d="M30 68 L30 74 M42 68 L42 74" stroke="#f28b5c" stroke-width="3" stroke-linecap="round"/>`;
+  const sc=[0,.7,.85,1][stage];
+  let extra='';
+  if(stage===3)extra+=`<path d="M8 12 L10 6 L12 12 L18 14 L12 16 L10 22 L8 16 L2 14Z" fill="#ffe08a" stroke="${OL}" stroke-width="1.2"/><path d="M70 60 L71 57 L72 60 L75 61 L72 62 L71 65 L70 62 L67 61Z" fill="#ffe08a" stroke="${OL}" stroke-width="1"/>`;
+  if(!awake)extra+=`<text x="62" y="14" font-family="Figtree,sans-serif" font-weight="800" font-size="13" fill="#7aa7c7">z z</text>`;
+  return `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(${40-40*sc} ${80-80*sc}) scale(${sc})">${s}</g>${extra}</svg>`;
+}
+function crateSVG(open){
+  return `<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="16" y="40" width="88" height="62" rx="8" fill="#e8b98a" stroke="${OL}" stroke-width="3"/><path d="M16 60 H104 M16 82 H104" stroke="#c98f5b" stroke-width="3"/><rect x="50" y="40" width="20" height="62" fill="#acd2f0" stroke="${OL}" stroke-width="3"/>${open?`<path d="M12 40 L30 8 L112 22 L108 40Z" fill="#f0c89c" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/><path d="M40 6 L44 0 M60 2 L60 -6 M80 6 L76 0" stroke="#f2c94c" stroke-width="3" stroke-linecap="round"/>`:`<rect x="10" y="26" width="100" height="18" rx="6" fill="#f0c89c" stroke="${OL}" stroke-width="3"/><rect x="50" y="26" width="20" height="18" fill="#f9c6d4" stroke="${OL}" stroke-width="3"/>`}<text x="60" y="80" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="22" fill="${OL}">?</text></svg>`;
+}
+const itemName=it=>it.kind==='char'?CHARS[it.id].n:it.kind==='pet'?PETS[it.id].n:GEAR[it.id].n;
+const itemArt=it=>it.kind==='pet'?petSVG(it.id):avatarSVG(it.kind==='char'?{char:it.id}:{...S.eq,[GEAR[it.id].slot]:it.id},'yay');
+const owns=(kind,id)=>!!S.own[kind+':'+id];
+function drawAvatars(){
+  const av=avatarSVG(S.eq,'happy'),awake=S.lastDay===today(),st=petStage();
+  $('hAv').innerHTML=avatarSVG(S.eq,'happy');
+  $('sAv').innerHTML=av;$('sPet').innerHTML=S.eq.pet?petSVG(S.eq.pet,{awake,stage:st}):'';
+  $('sPetNote').textContent=S.eq.pet?`${PETS[S.eq.pet].n} is ${awake?'awake and happy – you played today!':'asleep. Play a round to wake them up!'} ${st<3?`It grows at a ${st===1?3:7}-day streak.`:'Fully grown!'}`:'Buy a pet in the shop – it grows as your daily streak grows.';
+  $('sCrates').textContent=S.crates?`You have ${S.crates} mystery crate${S.crates>1?'s':''} to open!`:`${3-S.rounds%3} more round${3-S.rounds%3>1?'s':''} until your next mystery crate.`;
+}
+let moodT=0;
+function drawPlayChars(mood){
+  clearTimeout(moodT);
+  $('pAv').innerHTML=avatarSVG(S.eq,mood||'happy');
+  $('pPet').innerHTML=S.eq.pet?petSVG(S.eq.pet,{awake:true,stage:petStage()}):'';
+  if(mood==='yay'){for(const x of['pAv','pPet']){const el=$(x);el.classList.remove('bounce');void el.offsetWidth;el.classList.add('bounce')}}
+  if(mood&&mood!=='happy')moodT=setTimeout(()=>drawPlayChars('happy'),1600);
+}
+
+/* ---------- Shop ---------- */
+let tab='avatar',prev=null; // prev = {kind,id} being tried on
+function tile(kind,id,def,pressed){
+  const own=owns(kind,id);
+  const price=own?(pressed?'Wearing':'Owned'):def.rare?'Crate only':def.c+' coins';
+  const art=kind==='pet'?petSVG(id):avatarSVG(kind==='char'?{...S.eq,char:id}:{...S.eq,[def.slot]:id},'happy');
+  const sel=prev&&prev.kind===kind&&prev.id===id;
+  return `<button type="button" class="tile${sel?' sel':''}${def.rare&&!own?' rare':''}" data-kind="${kind}" data-id="${id}" aria-pressed="${!!pressed}">${art}<span>${def.n}</span><small>${price}</small></button>`;
+}
+function drawShop(){
+  $('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tab));
+  ['avatar','pets','crates','real'].forEach(t=>$('t-'+t).classList.toggle('hidden',t!==tab));
+  if(tab==='avatar'){
+    const look=prev&&prev.kind!=='pet'?(prev.kind==='char'?{...S.eq,char:prev.id}:{...S.eq,[GEAR[prev.id].slot]:prev.id}):S.eq;
+    $('bigAv').innerHTML=avatarSVG(look,'yay');
+    const sec=(title,slot)=>`<p class="lbl">${title}</p><div class="tiles">${Object.entries(GEAR).filter(([,g])=>g.slot===slot).map(([id,g])=>tile('gear',id,g,S.eq[slot]===id)).join('')}</div>`;
+    $('avTiles').innerHTML=`<p class="lbl">Characters</p><div class="tiles">${Object.entries(CHARS).map(([id,c])=>tile('char',id,c,S.eq.char===id)).join('')}</div>`+sec('Hats','head')+sec('Glasses','face')+sec('Outfits','body');
+    drawBuy('avBuy');
+  }
+  if(tab==='pets'){
+    $('petTiles').innerHTML=Object.entries(PETS).map(([id,p])=>tile('pet',id,p,S.eq.pet===id)).join('');
+    drawBuy('petBuy');
+  }
+  if(tab==='crates'){
+    $('crateArt').innerHTML=crateSVG(false);
+    $('crateCount').textContent=S.crates?`You have ${S.crates} crate${S.crates>1?'s':''} to open.`:'No crates right now.';
+    $('crateNext').textContent=`You get a free crate every 3 rounds – ${3-S.rounds%3} more to go.`;
+    $('openCrate').disabled=!S.crates;$('buyCrate').disabled=S.coins<CRATE_COST;
+  }
+  if(tab==='real'){
+    $('items').innerHTML=S.items.map((it,i)=>`<div class="item"><span>${esc(it.n)}</span><b class="coin">${it.c} coins</b><button data-buy="${i}" ${S.coins<it.c?'disabled':''}>Claim</button><button class="x" data-del="${i}" aria-label="Remove reward">✕</button></div>`).join('');
+    $('claims').innerHTML=S.claims.length?S.claims.slice().reverse().map(c=>`${esc(c.d)} – ${esc(c.n)} (code ${esc(c.code)})`).join('<br>'):'None yet.';
+  }
+}
+function drawBuy(el){
+  const box=$(el);
+  if(!prev||owns(prev.kind,prev.id)||(el==='petBuy')!==(prev.kind==='pet')){box.innerHTML='';return}
+  const def=prev.kind==='char'?CHARS[prev.id]:prev.kind==='pet'?PETS[prev.id]:GEAR[prev.id];
+  box.innerHTML=def.rare?`<p class="note">${def.n} can only be found in mystery crates.</p>`:`<button type="button" class="go" id="buyBtn" ${S.coins<def.c?'disabled':''}>Buy ${def.n} – ${def.c} coins</button>${S.coins<def.c?`<p class="note">You need ${def.c-S.coins} more coins.</p>`:''}`;
+}
+function equip(kind,id){
+  if(kind==='char')S.eq.char=id;
+  else if(kind==='pet')S.eq.pet=S.eq.pet===id?'':id;
+  else{const sl=GEAR[id].slot;S.eq[sl]=S.eq[sl]===id?'':id}
+}
+$('vShop').addEventListener('click',e=>{
+  const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;prev=null;drawShop();return}
+  const b=e.target.closest('.tile');
+  if(b){const {kind,id}=b.dataset;
+    if(owns(kind,id)){equip(kind,id);prev=null;save();drawAvatars()}else prev={kind,id};
+    drawShop();return}
+  if(e.target.id==='buyBtn'&&prev){
+    const def=prev.kind==='char'?CHARS[prev.id]:prev.kind==='pet'?PETS[prev.id]:GEAR[prev.id];
+    if(def.rare||S.coins<def.c)return;
+    S.coins-=def.c;S.own[prev.kind+':'+prev.id]=1;equip(prev.kind,prev.id);
+    if(prev.kind==='pet')S.eq.pet=prev.id;
+    const art=itemArt(prev);prev=null;save();drawHead();drawAvatars();drawShop();
+    dialog('New item!',`${def.n} is yours.`,'',art);
+  }
+});
+const CRATE_COST=400;
+function rollCrate(){
+  const all=[...Object.keys(CHARS).map(id=>({kind:'char',id,d:CHARS[id]})),...Object.keys(GEAR).map(id=>({kind:'gear',id,d:GEAR[id]})),...Object.keys(PETS).map(id=>({kind:'pet',id,d:PETS[id]}))].filter(x=>!owns(x.kind,x.id));
+  const rare=all.filter(x=>x.d.rare),shop=all.filter(x=>!x.d.rare),r=Math.random();
+  if(r<.14&&rare.length)return{item:rare[Math.floor(Math.random()*rare.length)],rare:true};
+  if(r<.34&&shop.length)return{item:shop[Math.floor(Math.random()*shop.length)]};
+  if(r<.46)return{coins:600+Math.floor(Math.random()*13)*50,jackpot:true};
+  return{coins:100+Math.floor(Math.random()*13)*15};
+}
+function openCrate(){
+  if(!S.crates)return;S.crates--;
+  const res=rollCrate();
+  if(res.item){S.own[res.item.kind+':'+res.item.id]=1}else S.coins+=res.coins;
+  save();drawHead();drawAvatars();
+  const art=$('crateArt');art.classList.remove('shake');void art.offsetWidth;art.classList.add('shake');
+  setTimeout(()=>{art.classList.remove('shake');art.innerHTML=crateSVG(true);
+    if(res.item){const it={kind:res.item.kind,id:res.item.id};dialog(res.rare?'RARE find!':'You found…',`${itemName(it)}${res.rare?' – you can’t buy this anywhere!':'!'} Equip it in the shop.`,'',itemArt(it))}
+    else dialog(res.jackpot?'JACKPOT!':'Coins!',`${res.coins} coins`,'',`<div class="coinpile">${res.jackpot?'+'+res.coins:'+'+res.coins}</div>`);
+    setTimeout(drawShop,400)},1000);
+}
+$('openCrate').onclick=openCrate;
+$('buyCrate').onclick=()=>{if(S.coins<CRATE_COST)return;S.coins-=CRATE_COST;S.crates++;save();drawHead();drawAvatars();drawShop()};
+$('items').onclick=e=>{const b=e.target.dataset.buy,d=e.target.dataset.del;
+  if(b!=null){const it=S.items[b];if(S.coins<it.c)return;S.coins-=it.c;const code=Math.random().toString(36).slice(2,6).toUpperCase();S.claims.push({n:it.n,code,d:today()});save();drawHead();drawShop();dialog('Reward claimed!',`${it.n}. Show this code to a parent:`,code)}
+  if(d!=null){S.items.splice(d,1);save();drawShop()}};
+$('addForm').addEventListener('submit',e=>{e.preventDefault();const n=$('addName').value.trim(),c=+$('addCost').value;if(!n||!(c>0))return;S.items.push({n,c:Math.round(c)});S.items.sort((a,b)=>a.c-b.c);$('addName').value='';$('addCost').value='';save();drawShop()});
+
+function dialog(t,txt,code,art){$('dTitle').textContent=t;$('dText').textContent=txt;$('dCode').textContent=code||'';$('dCode').classList.toggle('hidden',!code);$('dArt').innerHTML=art||'';$('dArt').classList.toggle('hidden',!art);try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}}
+$('dClose').onclick=()=>$('dlg').close();
+function openShop(t){killMic();tab=t||tab;prev=null;drawShop();show('vShop')}
+
+/* ---------- Words & progress ---------- */
+const plain=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const stat=w=>(S.box[w.id]||0)>=3?'m':(S.seen[w.id]||0)>0?'l':'n';
+const STAT={m:'Mastered',l:'Learning',n:'Not started'};
+const WGROUPS=[['all','All'],...SETS.slice(1,7)];
+let wg='all',ws='all';
+function wFiltered(){
+  const q=plain($('wSearch').value.trim());
+  return WORDS.filter(w=>(wg==='all'||(wg==='small'?SMALL.includes(w.p):w.p===wg))&&(ws==='all'||stat(w)===ws)&&(!q||plain(w.la).includes(q)||w.m.some(m=>m.toLowerCase().includes(q))));
+}
+function drawWords(){
+  const c={m:0,l:0,n:0};WORDS.forEach(w=>c[stat(w)]++);const T=WORDS.length;
+  $('wSum').innerHTML=['m','l','n'].map(k=>`<div class="${k}"><b>${c[k]}</b>${STAT[k].toLowerCase()}</div>`).join('');
+  $('wBar').innerHTML=`<i style="width:${c.m/T*100}%"></i><i style="width:${c.l/T*100}%"></i>`;
+  $('wBar').title=`${Math.round(c.m/T*100)}% mastered`;
+  $('wGroup').innerHTML=WGROUPS.map(([k,l])=>`<button type="button" data-g="${k}" aria-pressed="${wg===k}">${l}</button>`).join('');
+  $('wStat').innerHTML=[['all','Any progress'],['m','Mastered'],['l','Learning'],['n','Not started']].map(([k,l])=>`<button type="button" data-s="${k}" aria-pressed="${ws===k}">${l}</button>`).join('');
+  const list=wFiltered();
+  $('wCount').textContent=`Showing ${list.length} of ${T} terms.`;
+  $('wList').innerHTML=list.map(w=>{const k=stat(w),b=Math.min(S.box[w.id]||0,3);
+    return `<li><div><span class="latin">${esc(w.term)}</span> <small>${esc(POSN[w.p]||'')}</small></div><div class="wprog"><span class="tag ${k}">${STAT[k]}</span><span class="dots" title="${b} of 3 towards mastery">${[0,1,2].map(i=>`<i class="${i<b?'on':''}"></i>`).join('')}</span></div><div class="mean">${esc(w.la)}${w.m.length>1?` <small>(also: ${esc(w.m.slice(1).join(', '))})</small>`:''}</div></li>`}).join('')||'<li>No terms match.</li>';
+}
+$('wGroup').onclick=e=>{const g=e.target.dataset.g;if(g){wg=g;drawWords()}};
+$('wStat').onclick=e=>{const k=e.target.dataset.s;if(k){ws=k;drawWords()}};
+$('wSearch').addEventListener('input',drawWords);
+function openWords(){killMic();drawWords();show('vWords')}
+addEventListener('claude:export',e=>e.detail.setRows('#wList',WORDS.map(w=>({Term:w.term,Topic:POSN[w.p],Definition:w.la,Progress:STAT[stat(w)],'Right in a row':Math.min(S.box[w.id]||0,3)+'/3'}))));
+
+
+/* ---------- Long answers: build an answer step by step ---------- */
+const normT=x=>' '+String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,'').replace(/£/g,'').replace(/(\d),(\d)/g,'$1$2').replace(/\s*per ?cent\b/g,'%').replace(/(\d)\s+%/g,'$1%').replace(/[^a-z0-9.% ]+/g,' ').replace(/\.(?!\d)/g,' ').replace(/\s+/g,' ').trim()+' ';
+const has=(n,p)=>{const t=normT(p).trim();return !!t&&(n.includes(' '+t+' ')||n.includes(' '+t+'s '))};
+// every business term the game knows (for spotting terms in her sentences)
+const TERMBANK=[...new Set([...WORDS.flatMap(w=>w.m),'costs','cost','sales','price','prices','profit','revenue','market','stock','waste','interest','competitors','experience','quality'])].filter(t=>!['place','market'].includes(t)).map(t=>({t,n:normT(t).trim()})).sort((a,b)=>b.n.length-a.n.length);
+const chainOn=()=>!$('vChain').classList.contains('hidden')&&!!CH&&!CH.finished;
+let CH=null,qf='all';
+const CHV={base:'',prefix:''};
+const TICK_COINS=10;
+const progressQ=()=>QS.filter(q=>S.qdone[q.id]).length;
+
+function drawList(){
+  $('qFilter').innerHTML=[['all','All'],['6','6 marks'],['9','9 marks'],['12','12 marks']].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${qf===k}">${l}</button>`).join('');
+  const list=QS.filter(q=>qf==='all'||String(q.marks)===qf);
+  $('qList').innerHTML=list.map(q=>{const d=S.qdone[q.id];
+    const tag=d?`<span class="tag m">Done${d.n>1?' ×'+d.n:''} · best ${Math.round(d.best*100)}%</span>`:'<span class="tag n">Not tried</span>';
+    return `<button type="button" class="qitem" data-q="${q.id}"><span class="qmeta"><b class="marks m${q.marks}">${q.marks} marks</b> ${QTYPE[q.type]} · ${esc(POSN[q.topic])}</span><span class="qbiz">${esc(q.biz)}</span><span class="qtext">${esc(q.q)}</span>${tag}</button>`}).join('');
+  $('qCount').textContent=`${progressQ()} of ${QS.length} questions done.`;
+}
+$('qFilter').onclick=e=>{const f=e.target.dataset.f;if(f){qf=f;drawList()}};
+$('qList').onclick=e=>{const b=e.target.closest('[data-q]');if(b)startChain(b.dataset.q)};
+function openList(){killMic();drawList();show('vList')}
+
+function startChain(id){
+  killMic();const q=QS.find(x=>x.id===id);
+  CH={q,steps:STEPS[q.type],i:0,texts:[],best:[],used:[],coins:0,checked:false,finished:false};
+  $('cMarks').innerHTML=`<b class="marks m${q.marks}">${q.marks} marks</b> ${QTYPE[q.type]}`;
+  $('cBiz').textContent=q.biz;
+  $('cCase').innerHTML=q.case.split('\n').map(esc).join('<br>');
+  $('cQ').textContent=q.q;
+  $('cTerms').innerHTML='<span class="lbl">Words to use:</span> '+q.terms.map(t=>`<span class="chip">${esc(t)}</span>`).join('');
+  $('cStepBox').classList.remove('hidden');$('cDone').classList.add('hidden');
+  show('vChain');drawStep();window.scrollTo(0,0);
+}
+function drawStep(){
+  const st=CH.steps[CH.i];
+  $('cSteps').innerHTML=CH.steps.map((s,j)=>`<i class="${j<CH.i?'on':j===CH.i?'cur':''}" title="${esc(s.t)}"></i>`).join('');
+  $('cStepT').textContent=`Step ${CH.i+1} of ${CH.steps.length}: ${st.t}`;
+  $('cStepH').textContent=st.h;
+  $('cStarters').innerHTML='<span class="lbl">Start with:</span> '+st.s.map(s=>`<button type="button" class="chip starter">${esc(s)}</button>`).join('');
+  $('cText').value='';CHV.base='';CHV.prefix=srFull;
+  $('cTicks').innerHTML='';$('cEx').classList.add('hidden');$('cExample').disabled=false;
+  CH.checked=false;drawBtn();drawBuilt();
+  $('cScore').textContent=CH.coins+' coins';
+}
+function drawBuilt(){
+  const parts=CH.texts.map(t=>`<span>${esc(t)}</span>`);
+  if(!CH.finished)parts.push('<span class="next">…</span>');
+  $('cBuilt').innerHTML=CH.texts.length&&!CH.finished?'<span class="lbl">Your answer so far</span><p>'+parts.join(' ')+'</p>':'';
+}
+function drawBtn(){$('cCheck').textContent=CH.checked?(CH.i===CH.steps.length-1?'Finish my answer →':'Next step →'):'Check this step'}
+$('cStarters').onclick=e=>{const b=e.target.closest('.starter');if(!b)return;
+  const s=b.textContent.replace(/…$/,'').trim(),v=$('cText').value.trim();
+  $('cText').value=v?v+' '+s:s;CHV.base=$('cText').value;CHV.prefix=srFull;CH.checked=false;drawBtn()};
+$('cText').addEventListener('input',()=>{CHV.base=$('cText').value;CHV.prefix=srFull;if(CH&&CH.checked){CH.checked=false;drawBtn()}});
+function chainResult(e){
+  const full=[...e.results].map(x=>x[0].transcript).join(' ').replace(/\s+/g,' ').trim();srFull=full;
+  let sp=!CHV.prefix?full:full.startsWith(CHV.prefix)?full.slice(CHV.prefix.length):full.split(' ').slice(CHV.prefix.split(' ').length).join(' ');
+  sp=sp.trim();if(!sp)return;
+  gotWords=true;clearTimeout(watchdog);note('');
+  $('cText').value=(CHV.base?CHV.base.trim()+' ':'')+sp;
+  if(CH&&CH.checked){CH.checked=false;drawBtn()}
+}
+$('cMic').onclick=()=>{
+  if(listening){stopMic();return}
+  note('');CHV.base=$('cText').value.trim();CHV.prefix='';srFull='';
+  startSR();
+};
+function tidy(t){t=t.trim().replace(/\s+/g,' ');if(!t)return t;t=t[0].toUpperCase()+t.slice(1);if(!/[.!?]$/.test(t))t+='.';return t}
+function stepTicks(q,st,text){
+  const n=normT(text),words=text.trim().split(/\s+/).filter(Boolean).length;
+  const link=LINKS[st.k].some(c=>has(n,c));
+  const found=[];let rest=n;for(const t of TERMBANK){if(rest.includes(' '+t.n+' ')||rest.includes(' '+t.n+'s ')){found.push(t.t);rest=rest.split(' '+t.n).join(' ')}}
+  const ctx=q.ctx.some(c=>has(n,c))||normT(q.biz).trim().split(' ').some(w=>w.length>3&&has(n,w))||(q.type==='justify'&&/ option (1|one|2|two) /.test(n));
+  const detail=words>=(st.k==='judge'?6:10);
+  return[
+    {ok:link,l:'Linking phrase',tip:`Start or join it with a linking phrase, e.g. “${st.s[0].replace('…','')}”`},
+    {ok:found.length>0,l:found.length?'Business term: '+found.slice(0,3).join(', '):'Business term',tip:'Use a business term – try one of the “Words to use” above.'},
+    {ok:ctx,l:'Used the case study',tip:`Mention something from the case study, such as ${q.biz} or a fact or number from it.`},
+    {ok:detail,l:'Enough detail',tip:'Add more detail – say why, or what it leads to.'}];
+}
+$('cCheck').onclick=()=>{
+  if(!CH)return;
+  if(CH.checked){nextStep();return}
+  const text=$('cText').value.trim();
+  if(text.split(/\s+/).filter(Boolean).length<3){note('Say or type a full sentence first – tap a “Start with” phrase if you’re stuck.');return}
+  const st=CH.steps[CH.i],t=stepTicks(CH.q,st,text),got=t.filter(x=>x.ok).length;
+  const prev=CH.best[CH.i]||0;let won=0;
+  if(got>prev){won=(got-prev)*(CH.used[CH.i]?TICK_COINS/2:TICK_COINS);CH.best[CH.i]=got;CH.coins+=won;S.coins+=won;S.xp+=won;save();drawHead()}
+  $('cTicks').innerHTML=`<ul>${t.map(x=>`<li class="${x.ok?'ok':''}">${x.ok?'✓':'○'} ${esc(x.l)}${x.ok?'':` <small>– ${esc(x.tip)}</small>`}</li>`).join('')}</ul><p class="tmsg">${got===4?'Brilliant step!':got>=3?'Good step – can you tick the last box?':'Have a go at improving it, or move on.'}${won?` <b class="coin">+${won} coins</b>`:''}</p>`;
+  if(won)popAt('vChain','+'+won);
+  CH.checked=true;drawBtn();$('cScore').textContent=CH.coins+' coins';note('');
+};
+function popAt(v,t){const d=document.createElement('div');d.className='pop';d.textContent=t;$(v).appendChild(d);setTimeout(()=>d.remove(),1000)}
+$('cExample').onclick=()=>{if(!CH)return;CH.used[CH.i]=true;$('cEx').innerHTML='<b>Example:</b> '+hl(CH.q.model[CH.i]);$('cEx').classList.remove('hidden');$('cExample').disabled=true};
+function nextStep(){
+  CH.texts[CH.i]=tidy($('cText').value);CH.i++;
+  if(CH.i>=CH.steps.length){finishChain();return}
+  drawStep();
+}
+function hl(s){
+  // bold linking phrases and highlight business terms in an example sentence
+  const L=s.toLowerCase(),taken=new Array(s.length).fill(0),spans=[];
+  const add=(pat,tag)=>{const re=new RegExp('(^|[^a-z])('+pat+')(?![a-z])','g');let m;
+    while((m=re.exec(L))){const a=m.index+m[1].length,b=a+m[2].length;if(!taken.slice(a,b).some(Boolean)){spans.push([a,b,tag]);taken.fill(1,a,b)}}};
+  const pat=t=>t.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/[- ]/g,'[- ]');
+  ['this means that','which means that','this means','which means','this leads to','which leads to','leads to','lead to','as a result','because','however','on the other hand','overall','therefore','it depends on','depends on','for example','i recommend','i think','also','but'].forEach(l=>add(pat(l),'b'));
+  HLTERMS.forEach(t=>add(pat(t)+'s?','mark'));
+  spans.sort((x,y)=>x[0]-y[0]);let out='',i=0;
+  for(const [a,b,tag] of spans){out+=esc(s.slice(i,a))+`<${tag}>`+esc(s.slice(a,b))+`</${tag}>`;i=b}
+  return out+esc(s.slice(i));
+}
+const HLTERMS=[...new Set(WORDS.flatMap(w=>w.m).filter(t=>t.length>3))].sort((a,b)=>b.length-a.length);
+function finishChain(){
+  killMic();CH.finished=true;const q=CH.q;
+  const total=CH.steps.length*4,got=CH.best.reduce((a,b)=>a+(b||0),0),pct=got/total;
+  const first=!S.qdone[q.id];
+  let extra=q.marks*5+(first?100:0);
+  const d=S.qdone[q.id]||{best:0,n:0};S.qdone[q.id]={best:Math.max(d.best,pct),n:d.n+1};
+  // daily streak, crates, milestones and ranks – same as a key-terms round
+  const t=today();
+  if(S.lastDay!==t){const y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');S.dayStreak=S.lastDay===ys?S.dayStreak+1:1;S.lastDay=t;extra+=10*Math.min(S.dayStreak,7)}
+  S.rounds=(S.rounds||0)+1;const gotCrate=S.rounds%3===0;if(gotCrate)S.crates=(S.crates||0)+1;
+  const before=S.rankSeen||0,n=mastered();let ms=0;while((S.milestone||0)+MILESTONE<=n){S.milestone=(S.milestone||0)+MILESTONE;ms++}
+  if(ms){extra+=250*ms;S.crates=(S.crates||0)+ms}
+  S.coins+=extra;S.xp+=extra;CH.coins+=extra;save();drawHead();drawAvatars();
+  $('cStepBox').classList.add('hidden');$('cDone').classList.remove('hidden');
+  $('cSteps').innerHTML=CH.steps.map(()=>'<i class="on"></i>').join('');
+  $('cScore').textContent=CH.coins+' coins';
+  $('cDoneT').textContent=pct>=.85?'Superb answer!':pct>=.6?'Answer complete – nice work!':'Answer complete!';
+  $('cDoneSub').textContent=`You ticked ${got} of ${total} boxes and earned ${CH.coins} coins${first?' (including +100 for a new question)':''}.${gotCrate?' You earned a mystery crate!':''}${ms?` Milestone: ${S.milestone} points – a free crate!`:''}`;
+  $('cMine').innerHTML='<p>'+CH.texts.map(esc).join(' ')+'</p>';
+  $('cModel').innerHTML='<p>'+q.model.map(hl).join(' ')+'</p>';
+  $('cCheckList').innerHTML=CHECKLIST[q.marks].map((c,i)=>`<li><label><input type="checkbox"> ${esc(c)}</label></li>`).join('');
+  $('cCrate').classList.toggle('hidden',!gotCrate);
+  drawBuilt();window.scrollTo(0,0);
+  const after=rankOf(n);
+  if(after>before){S.rankSeen=after;save();dialog('Promotion!',`You have ${n} points and have been promoted to ${RANKS[after][1]}!`,'',avatarSVG(S.eq,'yay'))}
+}
+$('cBack').onclick=openList;
+$('cAgain').onclick=()=>startChain(CH.q.id);
+$('cNext').onclick=()=>{const left=QS.filter(q=>!S.qdone[q.id]&&q.id!==CH.q.id);const pool=left.length?left:QS.filter(q=>q.id!==CH.q.id);startChain(pool[Math.floor(Math.random()*pool.length)].id)};
+$('cCrate').onclick=()=>{openShop('crates');setTimeout(openCrate,300)};
+
+/* ---------- Nav ---------- */
+$('goBtn').onclick=startRound;$('againBtn').onclick=startRound;
+$('navPlay').onclick=()=>{killMic();drawStart();show('vStart')};
+$('navShop').onclick=()=>openShop();$('toShop').onclick=()=>openShop('avatar');
+$('dressBtn').onclick=()=>openShop('avatar');$('eCrateBtn').onclick=()=>{openShop('crates');setTimeout(openCrate,300)};
+$('sCrateBtn').onclick=()=>openShop('crates');
+$('navWords').onclick=openWords;$('navAns').onclick=openList;$('goAns').onclick=openList;$('seeWords').onclick=openWords;
+
+drawHead();drawStart();
+}
+
+</script>
+</body>
+</html>
